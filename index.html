@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Maaş Hesapla">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
+
 <title>Güvenlik Maaş Hesaplama</title><style>/* Güvenlik Maaş Hesaplama — MGLabs tasarımı */
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/Inter-Regular.woff) format("woff")}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/Inter-Medium.woff) format("woff")}
@@ -1096,7 +1097,13 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const N = window.Android || null;
   const nat = (fn, ...a) => { try { if (N && typeof N[fn] === 'function') return N[fn](...a); } catch (e) {} return undefined; };
-  const haptic = () => nat('haptic');
+  // Telegram Mini App olarak mı açıldı?
+  const TG = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) ? window.Telegram.WebApp : null;
+  const TGS = !!(TG && TG.Serverless && typeof TG.Serverless.call === 'function');
+  const tgCall = (name, input) => new Promise((resolve, reject) => {
+    try { TG.Serverless.call(name, input || {}, (err, res) => (err ? reject(err) : resolve(res))); } catch (e) { reject(e); }
+  });
+  const haptic = () => { if (TG && TG.HapticFeedback) { try { TG.HapticFeedback.selectionChanged(); } catch (e) {} } else nat('haptic'); };
 
   // ----- Kaydetme kuyruğu (köprü okur) -----
   const outbox = [];
@@ -1111,7 +1118,19 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   db.settings = db.settings || {};
   db.history = Array.isArray(db.history) ? db.history : [];
   db.nextId = db.nextId || 1;
-  const persist = () => post({ t: 'save', db });
+  let cloudTimer = null, cloudState = TGS ? 'bekliyor' : null, cloudAt = null;
+  function cloudSave() {
+    if (!TGS) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => {
+      tgCall('saveData', { data: JSON.stringify(db), updatedAt: db.updatedAt || Date.now() })
+        .then((r) => { cloudState = r && r.ok ? 'tamam' : (r && r.newer ? 'yeni' : 'hata'); cloudAt = new Date().toISOString(); if (r && r.newer) cloudLoad(true); })
+        .catch(() => { cloudState = 'hata'; });
+    }, 1200);
+  }
+  // Açılış sırasındaki otomatik kayıtlar (geçişler vb.) kullanıcı değişikliği sayılmaz: buluttaki veriyi ezmesin
+  let booting = true;
+  const persist = () => { if (!booting) { db.updatedAt = Date.now(); cloudSave(); } post({ t: 'save', db }); };
 
   function getSettings() {
     const saved = db.settings || {};
@@ -1123,6 +1142,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     return s;
   }
   let st = getSettings();
+  if (TG && !st.profile.name) { try { const u = TG.initDataUnsafe && TG.initDataUnsafe.user; if (u) st.profile = { ...st.profile, name: [u.first_name, u.last_name].filter(Boolean).join(' ') }; } catch (e) {} }
   const saveSettings = () => { db.settings = JSON.parse(JSON.stringify(st)); persist(); };
   // Ücret geçmişi: maaş ve saat ücretlerindeki her değişiklik geri alınabilsin
   const RK = ['net', 'fmRate', 'bayramRate'];
@@ -1237,7 +1257,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   function applyTheme() {
     const mode = st.theme || 'system';
-    DARK = mode === 'dark' || (mode === 'system' && !!(darkMQ && darkMQ.matches));
+    DARK = mode === 'dark' || (mode === 'system' && (TG ? TG.colorScheme === 'dark' : !!(darkMQ && darkMQ.matches)));
     document.documentElement.classList.toggle('dark', DARK);
     document.documentElement.style.colorScheme = DARK ? 'dark' : 'light';
     syncBars();
@@ -1246,6 +1266,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     if (onb) { nat('setBars', '#0f2c66', '#0f2c66', false); return; }
     const bg = cssVar('--bg') || (DARK ? '#0a1120' : '#f2f4f9');
     nat('setBars', bg, bg, !DARK);
+    if (TG) { try { TG.setHeaderColor(bg); TG.setBackgroundColor(bg); if (TG.setBottomBarColor) TG.setBottomBarColor(bg); } catch (e) {} }
   }
   if (darkMQ) {
     const onMQ = () => { if ((st.theme || 'system') === 'system') applyTheme(); };
@@ -1486,10 +1507,17 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     } catch (e) { return !!(e && e.name === 'AbortError'); }
   }
   async function shareText(text) {
+    if (TGS) { tgCall('sendText', { text }).then(() => snack('Telegram sohbetine gönderildi', null, null, 'share')).catch((e) => snack('Gönderilemedi' + (e && e.message ? ': ' + e.message : ''), null, null, 'info')); return; }
     if (!N) { try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } }
     post({ t: 'share', text });
   }
   async function sharePdf(bytes, name) {
+    if (TGS) {
+      snack('PDF hazırlanıyor…', null, null, 'pdf');
+      tgCall('sendDocument', { name: name + '.pdf', mime: 'application/pdf', b64: base64(bytes), caption: 'Güvenlik Maaş Hesaplama raporu' })
+        .then(() => snack('PDF Telegram sohbetine gönderildi', null, null, 'pdf')).catch((e) => snack('PDF gönderilemedi' + (e && e.message ? ': ' + e.message : ''), null, null, 'info'));
+      return;
+    }
     if (!N) {
       try {
         if (navigator.canShare && typeof File !== 'undefined') {
@@ -1692,6 +1720,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         row({ icon: 'help', color: 'blue', title: 'Nasıl hesaplanır?', sub: 'Formüller ve örnek hesaplar', act: "A.push('info')" }),
         row({ icon: 'info', color: 'gray', title: 'Hakkında', sub: 'Sürüm ve geliştirici', act: "A.push('about')" }))
       + secH('Veriler')
+      + (TGS ? card(row({ icon: 'renew', color: 'green', title: 'Telegram bulut eşitleme', sub: cloudState === 'tamam' ? `Açık · son eşitleme ${timeTR(cloudAt)}` : cloudState === 'hata' ? 'Eşitlenemedi · tekrar denemek için dokun' : 'Açık · kayıtların Telegram’da saklanır', act: 'A.syncNow()' })) + '<div style="height:10px"></div>' : '')
       + card(row({ icon: 'upload', color: 'teal', title: 'Verileri yedekle', sub: 'JSON yedek dosyası oluştur', act: 'A.backup()' }),
         row({ icon: 'download', color: 'blue', title: 'Yedekten geri yükle', sub: 'JSON yedek dosyasını seç', act: 'A.restore()' }),
         row({ icon: 'reset', color: 'red', title: 'Varsayılanlara dön', sub: 'Ücretler ve kurallar sıfırlanır', act: 'A.resetSettings()', cls: 'danger' }))
@@ -1872,7 +1901,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
       if (!st.onboarded) { st.onboarded = true; saveSettings(); }
       if (!fromUser && !st.profile.set) { ui.tab = 'set'; ui.stacks.set = []; render('fade'); setTimeout(() => snack('Önce adını ve maaşını ayarla', null, null, 'info'), 350); }
     };
-    onb = { i: 0, go(i) {
+    onb = { i: 0, finish, go(i) {
       onb.i = Math.max(0, Math.min(ONB.length - 1, i));
       track.style.transform = `translateX(${-onb.i * 100}%)`;
       el.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === onb.i));
@@ -2271,11 +2300,17 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     async backup() {
       const r = await sheet({ icon: 'upload', color: 'teal', title: 'Verileri yedekle',
         text: `${db.history.length} kayıtlı ay, ayarların ve ücret geçmişin tek bir JSON dosyasına yazılır. Bu dosyayla yeni telefonda ya da uygulamayı yeniden kurunca her şeyi geri yükleyebilirsin.`,
-        content: `<div class="opts"><button class="opt tap" data-o="0"><span>${ic('save')}Dosya olarak kaydet</span></button><button class="opt tap" data-o="1"><span>${ic('share')}Paylaş (Drive, WhatsApp, e-posta…)</span></button></div>`,
+        content: TGS ? `<div class="opts"><button class="opt tap" data-o="2"><span>${ic('share')}Telegram sohbetine gönder</span></button></div><p class="hint">Kayıtların zaten Telegram’da saklanıyor ve eşitleniyor; bu dosya ek bir yedektir.</p>`
+          : `<div class="opts"><button class="opt tap" data-o="0"><span>${ic('save')}Dosya olarak kaydet</span></button><button class="opt tap" data-o="1"><span>${ic('share')}Paylaş (Drive, WhatsApp, e-posta…)</span></button></div>`,
         init: (box, fire, close) => box.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => { haptic(); close(+b.dataset.o); })) });
       if (!(r.v >= 0)) return;
       const name = `Maas_Hesaplama_Yedek_${new Date().toISOString().slice(0, 10)}.json`;
       const json = A.backupJson();
+      if (r.v === 2) {
+        tgCall('sendDocument', { name, mime: 'application/json', b64: base64(new TextEncoder().encode(json)), caption: 'Güvenlik Maaş Hesaplama yedek dosyası' })
+          .then(() => snack('Yedek Telegram sohbetine gönderildi')).catch((e) => snack('Gönderilemedi' + (e && e.message ? ': ' + e.message : ''), null, null, 'info'));
+        return;
+      }
       if (r.v === 0) {
         if (N && typeof N.saveFile === 'function') { window.__onSaved = (ok) => snack(ok ? 'Yedek dosyası kaydedildi' : 'Yedek kaydedilmedi', null, null, ok ? 'check' : 'info'); nat('saveFile', name, 'application/json', json); }
         else if (await webShareFile(name, json)) snack('Yedek dosyası hazır', null, null, 'check');
@@ -2283,6 +2318,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
       } else if (N && typeof N.shareFile === 'function') nat('shareFile', name, 'application/json', json);
       else if (!(await webShareFile(name, json))) shareText(json);
     },
+    syncNow() { if (!TGS) return; snack('Eşitleniyor…', null, null, 'renew'); cloudLoad(true).then(() => { cloudSave(); setTimeout(() => { rerenderKeep(); snack(cloudState === 'hata' ? 'Eşitlenemedi' : 'Eşitlendi', null, null, cloudState === 'hata' ? 'info' : 'check'); }, 2000); }); },
     async applyBackup(text) {
       let x = null;
       try { x = JSON.parse(String(text || '').trim()); } catch (e) { x = null; }
@@ -2340,6 +2376,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     },
   };
 
+  function runMigrations() {
   // ================= KURAL GÜNCELLEMESİ (sürüm 2) =================
   // 31 çeken ay: sınır 202,5 · şirket eki 2 · 11 saat her zaman düşülür.
   // Eski varsayılanları kullananlar yeni kurala geçer, kayıtlı 31 günlük aylar yeniden hesaplanır.
@@ -2372,8 +2409,45 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     }
     st.rulesVer = 3; saveSettings();
   }
+  }
+  runMigrations();
+
+  // Telegram bulutundan veri yükle (başka cihazda kaydedilenler)
+  function cloudLoad(force) {
+    if (!TGS) return Promise.resolve();
+    return tgCall('loadData').then((r) => {
+      const localEmpty = !db.history.length && !db.updatedAt;
+      if (r && r.data && (r.updatedAt || 0) !== (db.updatedAt || 0) && (force || localEmpty || (r.updatedAt || 0) > (db.updatedAt || 0))) {
+        let x = null; try { x = JSON.parse(r.data); } catch (e) { x = null; }
+        if (!x || !Array.isArray(x.history)) return;
+        for (const k of Object.keys(db)) delete db[k];
+        Object.assign(db, x);
+        db.settings = db.settings || {}; db.history = Array.isArray(db.history) ? db.history : []; db.nextId = db.nextId || 1;
+        st = getSettings(); calc = normalize(db.draft && db.draft.label ? { ...newCalc(), ...db.draft } : newCalc());
+        booting = true; runMigrations(); booting = false; post({ t: 'save', db });
+        applyTheme(); render('fade');
+        cloudState = 'tamam'; cloudAt = new Date().toISOString();
+        if (onb && st.onboarded) onb.finish();
+        snack('Kayıtların Telegram’dan yüklendi', null, null, 'download');
+      } else if (!r && db.history.length) cloudSave();
+      else { cloudState = 'tamam'; cloudAt = new Date().toISOString(); }
+    }).catch(() => { cloudState = 'hata'; });
+  }
 
   // ================= BAŞLAT =================
+  if (TG) {
+    try { TG.ready(); TG.expand(); if (TG.disableVerticalSwipes) TG.disableVerticalSwipes(); } catch (e) {}
+    if (TG.onEvent) TG.onEvent('themeChanged', () => { if ((st.theme || 'system') === 'system') applyTheme(); });
+    if (TG.BackButton) {
+      TG.BackButton.onClick(() => { window.__back(); });
+      let shown = null;
+      setInterval(() => {
+        const need = onb ? onb.i > 0 : (layers.length > 0 || ui.stacks[ui.tab].length > 0 || ui.tab !== 'calc');
+        if (need !== shown) { shown = need; try { need ? TG.BackButton.show() : TG.BackButton.hide(); } catch (e) {} }
+      }, 200);
+    }
+    document.documentElement.classList.add('tg');
+  }
   document.body.insertAdjacentHTML('beforeend', `<div id="fabwrap"></div><nav class="navbar">${TABS.map(([k, t, i]) => `<button class="nav-i tap" data-tab="${k}" onclick="A.tab('${k}')"><span class="ind">${ic(i)}</span><span class="lab">${t}</span></button>`).join('')}</nav>`);
   applyTheme();
   if (!st.onboarded && !db.history.length) { render(); showOnboarding(false); }
@@ -2381,6 +2455,8 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     if (!st.profile.set) { ui.tab = 'set'; setTimeout(() => snack('Önce adını ve maaşını ayarla', null, null, 'info'), 500); }
     render();
   }
+  booting = false;
+  if (TGS) cloudLoad(false);
 })(__core, { db: db0, place: 'Bu telefon (uygulama hafızası). Düzenli yedek almanı öneririm.' }, ["Güvenlik Görevlisi","Vardiya Amiri","Güvenlik Müdürü","Özel Güvenlik"]);
   var NATIVE = window.Android;
   function dl(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
