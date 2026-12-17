@@ -299,10 +299,14 @@ html.dark .seg2 button.on{background:#2b3038}
 .txt em{font-style:normal;font-weight:700;color:var(--pos)}
 
 /* Profil kartı */
-.profile{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:4px 16px 12px;padding:16px;border-radius:24px;color:#f3f6fa;background:linear-gradient(150deg,var(--hero1),var(--hero3));box-shadow:var(--heroShadow)}
-.profile .row-t b{color:inherit;font-size:17px}
-.profile .row-t span{color:inherit;opacity:.75}
-.profile>.ic{opacity:.8}
+.profile{display:flex;flex-direction:column;gap:12px;margin:4px 16px 14px;padding:16px;border-radius:24px;color:#f3f6fa;background:linear-gradient(150deg,var(--hero1),var(--hero3));box-shadow:var(--heroShadow)}
+.pf-main{display:flex;align-items:center;gap:14px;width:100%;color:inherit}
+.pf-main .row-t b{color:inherit;font-size:17px}
+.pf-main .row-t span{color:inherit;opacity:.72}
+.pf-main>.ic{opacity:.75}
+.pf-role{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.1);color:inherit;font-size:14px;font-weight:600}
+.pf-role span{flex:1;text-align:left}
+.pf-role .ic{width:18px;height:18px;opacity:.8}
 .avatar{width:54px;height:54px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);font-size:19px;font-weight:700;color:#e8c98a;letter-spacing:.5px}
 
 /* Hakkında */
@@ -415,6 +419,80 @@ body{padding-top:var(--sat)}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 body.locked .navbar,body.locked .fab{display:none}
+
+/* ===== Kart sistemi (ızgara kartlar, açılır kapanır kartlar) ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}
+.gtile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .gtile{box-shadow:inset 0 0 0 1px var(--line)}
+.gtile .tile{width:36px;height:36px;border-radius:12px;margin-bottom:6px}
+.gtile .tile .ic{width:19px;height:19px}
+.gt-l{font-size:13px;font-weight:600;color:var(--text2);line-height:18px}
+.gt-v{display:flex;align-items:baseline;gap:5px;width:100%;cursor:text}
+.gt-v input{width:100%;min-width:0;flex:1;border:0;outline:none;background:none;padding:0;font-family:"InterDisplay","Inter",sans-serif;font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.8px;color:var(--text);font-variant-numeric:tabular-nums}
+.gt-v input:focus{color:var(--brand)}
+.gt-v em{font-style:normal;font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;flex:none}
+.gt-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.gt-st .st-b{width:auto;height:40px;border-radius:13px;background:var(--card2);box-shadow:none}
+html.dark .gt-st .st-b{background:var(--card2)}
+.gt-days{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:2px}
+.gt-days button{height:38px;border-radius:12px;background:var(--card2);font-size:15px;font-weight:700;color:var(--text2);text-align:center;font-variant-numeric:tabular-nums}
+.gt-days button.on{background:var(--brand);color:var(--onBrand)}
+.gt-n{font-size:11.5px;line-height:15px;color:var(--text3);margin-top:4px}
+
+.folds{display:flex;flex-direction:column;gap:12px;margin:12px 16px 0}
+.fold{border-radius:22px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);overflow:hidden}
+html.dark .fold{box-shadow:inset 0 0 0 1px var(--line)}
+.fold-h{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px 12px 16px}
+.fold-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fold-t b{font-size:15px;line-height:21px;font-weight:600;color:var(--text)}
+.fold-t span{font-size:12.5px;line-height:17px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold-v{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fold-v.neg{color:var(--neg)}.fold-v.pos{color:var(--pos)}
+.fold-ch{display:flex;color:var(--text3);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fold-ch .ic{width:20px;height:20px}
+.fold.open .fold-ch{transform:rotate(180deg)}
+.fold-b{display:none;box-shadow:inset 0 1px 0 var(--line)}
+.fold.open .fold-b{display:block;animation:pFade .22s ease-out}
+.fold-b>*+*{box-shadow:inset 0 1px 0 var(--line)}
+.fold-b .kv{padding:12px 16px}
+.fnote{margin:0;padding:10px 16px 14px;font-size:12.5px;line-height:18px;color:var(--text3)}
+.folds+.sec-h{padding-top:24px}
+
+/* Net ödeme dağılımı */
+.mix{display:flex;gap:3px;height:8px;margin:-4px 0 8px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.08)}
+.mix i{display:block;height:100%;border-radius:3px}
+.mix i.base,.mix-l i.base{background:rgba(255,255,255,.55)}
+.mix i.fm,.mix-l i.fm{background:#9fc0e8}
+.mix i.bay,.mix-l i.bay{background:#e3c27f}
+.mix i.cut,.mix-l i.cut{background:#e39a96}
+.mix-l{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:14px;font-size:12px;line-height:16px;opacity:.9}
+.mix-l span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mix-l i{display:inline-block;width:8px;height:8px;border-radius:3px}
+.mix-l b{font-weight:700;font-variant-numeric:tabular-nums}
+.hero.sm .mix{margin-top:0}
+
+/* Geçmiş: ay kartları */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}
+.hcard{position:relative;overflow:hidden;border-radius:22px;background:var(--negSoft)}
+.hcard .sw-bg{padding:0 18px}
+.hc{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px;min-height:128px;padding:14px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.hc-m{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--brand)}
+.hc-a{font-family:"InterDisplay","Inter",sans-serif;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.5px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hc-a small{font-size:14px;color:var(--text3);font-weight:600}
+.hc-s{font-size:12.5px;line-height:17px;color:var(--text2)}
+.hc-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hc-t i{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--card2);color:var(--text2)}
+
+/* Ayarlar: ücret mini kartları */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
+.mini{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:12px;border-radius:20px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .mini{box-shadow:inset 0 0 0 1px var(--line)}
+.mini .tile{width:34px;height:34px;border-radius:11px;margin-bottom:6px}
+.mini .tile .ic{width:18px;height:18px}
+.mini span{font-size:12px;font-weight:600;color:var(--text2)}
+.mini b{font-size:14.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qa-b span{font-size:14px}
 </style></head>
 <body><div class="sbar"></div><main id="main"></main>
 <script>
@@ -1362,6 +1440,20 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   const notesCard = (notes) => notes && notes.length ? `<div class="card"><div class="notes">${ic('info')}<div>${notes.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div></div>` : '';
   const splitAmt = (s) => { const i = s.lastIndexOf(','); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i)]; };
   const amtHtml = (s, id) => { const [a, b] = splitAmt(s); return `<span class="amt-i"${id ? ` id="${id}"` : ''}>${esc(a)}<small>${esc(b)} ₺</small></span>`; };
+  // Açılır kapanır kart (durumu yalnızca bu cihazda, hesap verisinden ayrı saklanır)
+  let FOLD = {};
+  try { FOLD = JSON.parse(localStorage.getItem('maasHesap.ui') || '{}') || {}; } catch (e) { FOLD = {}; }
+  const isOpen = (id, def) => (Object.prototype.hasOwnProperty.call(FOLD, id) ? !!FOLD[id] : !!def);
+  const fold = (id, o, body, def) => `<section class="fold${isOpen(id, def) ? ' open' : ''}" id="fd_${id}"><button class="fold-h tap" onclick="A.fold('${id}')">${tile(o.icon, o.color)}<span class="fold-t"><b>${esc(o.title)}</b>${o.sub ? `<span>${esc(o.sub)}</span>` : ''}</span>${o.right || ''}<span class="fold-ch">${ic('expand')}</span></button><div class="fold-b">${body}</div></section>`;
+  const tl0 = (v) => tl(v).replace(/,\d+$/, '');
+  // Net ödemenin dağılımı (yalnızca gösterim; tutarlar hesap motorunun sonucundan okunur)
+  function mixBar(r, cut) {
+    const parts = [['base', 'Sabit', Math.max(0, r2(r.total - r.fmPay - r.ekfmPay - r.bayramPay))], ['fm', 'Mesai', r2(r.fmPay + r.ekfmPay)], ['bay', 'Bayram', r.bayramPay]];
+    if (cut) parts.push(['cut', 'İcra', cut]);
+    const sum = parts.reduce((a, x) => a + x[2], 0) || 1;
+    return `<div class="mix">${parts.map(([c, , v]) => (v > 0 ? `<i class="${c}" style="width:${((v / sum) * 100).toFixed(2)}%"></i>` : '')).join('')}</div>`
+      + `<div class="mix-l">${parts.filter((x) => x[2] > 0 || x[0] === 'base').map(([c, l, v]) => `<span><i class="${c}"></i>${l}<b>${c === 'cut' ? '−' : ''}${tl0(v)}</b></span>`).join('')}</div>`;
+  }
   const initials = (n) => String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toLocaleUpperCase('tr-TR')).join('') || '?';
 
   // ================= ALT PENCERELER (bottom sheet) =================
@@ -1561,6 +1653,12 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     izin: { l: 'Yıllık izin', sub: 'Kullanılan gün', icon: 'beach', color: 'green', step: 1, max: () => calc.days, unit: 'gün' },
     bayram: { l: 'Bayram mesaisi', sub: 'Bayram mesaisi gir', icon: 'star', color: 'gold', step: 5.5, max: () => 400, unit: 'saat' },
   };
+  // Izgara kartı: büyük değer ve − / + düğmeleri
+  const stepTile = (k) => {
+    const f = FIELDS[k];
+    return `<div class="gtile">${tile(f.icon, f.color)}<span class="gt-l">${esc(f.l)}</span><label class="gt-v"><input id="f_${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${num(calc[k] || 0)}" onfocus="A.focusIn(this)" oninput="A.live(this)" onchange="A.setF('${k}',this.value)" ${KEYS_DOWN}><em>${f.unit}</em></label><div class="gt-st"><button class="st-b tap" aria-label="Azalt" onclick="A.step('${k}',-1)">${ic('remove')}</button><button class="st-b tap" aria-label="Artır" onclick="A.step('${k}',1)">${ic('add')}</button></div></div>`;
+  };
+  const daysTile = (rule) => `<div class="gtile">${tile('date', 'teal')}<span class="gt-l">Ayın gün sayısı</span><div class="gt-days">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div><span class="gt-n">${num(rule.limit)} sa sınır · ek +${num(rule.bonus)}</span></div>`;
   const stepRow = (k) => {
     const f = FIELDS[k];
     return `<div class="row step">${tile(f.icon, f.color)}<div class="row-t"><b>${esc(f.l)}</b><span>${esc(f.sub)}</span></div><div class="stepper"><button class="st-b tap" aria-label="Azalt" onclick="A.step('${k}',-1)">${ic('remove')}</button><label class="st-v"><input id="f_${k}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${num(calc[k] || 0)}" onfocus="A.focusIn(this)" oninput="A.live(this)" onchange="A.setF('${k}',this.value)" ${KEYS_DOWN}><em>${f.unit}</em></label><button class="st-b tap" aria-label="Artır" onclick="A.step('${k}',1)">${ic('add')}</button></div></div>`;
@@ -1589,6 +1687,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     if ($('h_tot')) $('h_tot').outerHTML = amtHtml(tl(T.final), 'h_tot');
     if ($('h_stats')) $('h_stats').innerHTML = heroStats(T);
     if ($('icra_amt')) $('icra_amt').textContent = T.k ? `−${tl(T.cut)} ₺` : '';
+    if ($('h_mix')) $('h_mix').innerHTML = mixBar(T.r, T.cut);
     if ($('fabwrap') && $('fab')) $('fabwrap').innerHTML = fabHtml();
   }
   function ekRows() {
@@ -1611,24 +1710,26 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     const T = totals(calc, st);
     const rule = ruleFor(st, calc.days);
     const first = (st.profile.name || '').trim().split(/\s+/)[0];
+    const ekN = calc.ekList.length, kesN = calc.kesList.length;
+    const kesBody = calc.kesList.map((x, i) => `<div class="row tap" onclick="A.editKes(${i})">${tile('minus', 'red')}<div class="row-t"><b>${esc(x.n || 'Sebepsiz')}</b><span>Fazla mesaiden düşülür</span></div><b class="cut">−${num(x.h)} sa</b></div>`).join('')
+      + `<button class="row add tap" onclick="A.addKes()"><span class="tile dash red">${ic('add')}</span><div class="row-t"><b class="red">Saat kesintisi ekle</b><span>Geç kalma, erken çıkma gibi saat kesintileri</span></div></button>`
+      + (T.k ? row({ icon: 'gavel', color: 'red', title: `İcra kesintisi · ${icraLabel(T.k)}`, sub: 'Net ödemeden düşülüyor · değiştirmek için dokun', act: 'A.editIcra()', trail: `<b class="cut" id="icra_amt">−${tl(T.cut)} ₺</b>` })
+        : row({ icon: 'gavel', color: 'gray', title: 'İcra kesintisi yok', sub: 'Maaşına icra kesintisi uygulanıyorsa ekle', act: 'A.editIcra()', trail: `<span class="val">Ekle</span>` }));
+    const kesSub = [kesN ? `${kesN} saat kesintisi` : '', T.k ? `icra ${icraLabel(T.k)}` : ''].filter(Boolean).join(' · ') || 'Kesinti yok';
+    const actDiff = calc.actual ? r2(calc.actual - T.final) : null;
     return topBar('Maaş Hesapla', { over: first ? `Merhaba, ${first}` : 'Merhaba', actions: iconBtn('book', "A.push('guide')", 'Nasıl kullanılır?', 'soft') + iconBtn('reset', 'A.resetCalc()', 'Sıfırla', 'soft') })
       + periodCard()
-      + `<section class="hero"><div class="hero-top"><span class="pill static">${ic('event')}<span>${esc(calc.label)}</span></span><span class="badge">${calc.days} gün</span></div><div class="hero-cap">${T.k ? 'Eline geçecek · icra sonrası' : 'Tahmini net maaş'}</div><div class="hero-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
-      + secH('Ayın gün sayısı')
-      + card(`<div class="days"><div class="seg4">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div><p>${num(rule.limit)} saatin üzeri fazla mesai · şirket eki +${num(rule.bonus)} sa</p></div>`)
-      + secH('Çalışma bilgileri')
-      + card(stepRow('shifts'), stepRow('izin'), stepRow('bayram'))
-      + secH('Ek mesailer', calc.ekList.length ? `<em>${num(calc.ekfm)} sa</em>` : '')
-      + card(...ekRows())
-      + secH('Kesintiler', calc.kesList.length ? `<em class="neg">−${num(calc.kesSaat)} sa</em>` : '')
-      + card(...calc.kesList.map((x, i) => `<div class="row tap" onclick="A.editKes(${i})">${tile('minus', 'red')}<div class="row-t"><b>${esc(x.n || 'Sebepsiz')}</b><span>Fazla mesaiden düşülür</span></div><b class="cut">−${num(x.h)} sa</b></div>`),
-        `<button class="row add tap" onclick="A.addKes()"><span class="tile dash red">${ic('add')}</span><div class="row-t"><b class="red">Saat kesintisi ekle</b><span>Geç kalma, erken çıkma gibi saat kesintileri</span></div></button>`,
-        T.k ? row({ icon: 'gavel', color: 'red', title: `İcra kesintisi · ${icraLabel(T.k)}`, sub: 'Net ödemeden düşülüyor · değiştirmek için dokun', act: 'A.editIcra()', trail: `<b class="cut" id="icra_amt">−${tl(T.cut)} ₺</b>` })
-        : row({ icon: 'gavel', color: 'gray', title: 'İcra kesintisi yok', sub: 'Maaşına icra kesintisi uygulanıyorsa ekle', act: 'A.editIcra()', trail: `<span class="val">Ekle</span>` }))
-      + secH('Bordro karşılaştırma')
-      + card(`<div class="pad">${`<label class="field"><span class="f-l">Hesabına yatan tutar</span><span class="inp"><input id="f_act" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Maaş yatınca yaz" value="${calc.actual ? tl(calc.actual) : ''}" onfocus="A.focusIn(this)" onchange="A.setActual(this.value)" ${KEYS_DOWN}><em>TL</em></span></label>`}<p class="hint">Yatan tutarı yazarsan hesapla arasındaki fark ve kaç saat fazla mesaiye denk geldiği gösterilir.</p></div>`)
+      + `<section class="hero"><div class="hero-top"><span class="pill static">${ic('event')}<span>${esc(calc.label)}</span></span><span class="badge">${calc.days} gün</span></div><div class="hero-cap">${T.k ? 'Eline geçecek · icra sonrası' : 'Tahmini net maaş'}</div><div class="hero-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div id="h_mix">${mixBar(T.r, T.cut)}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
+      + secH('Bu ay')
+      + `<div class="grid2">${stepTile('shifts')}${stepTile('izin')}${stepTile('bayram')}${daysTile(rule)}</div>`
+      + `<div class="folds">`
+      + fold('ek', { icon: 'bolt', color: 'purple', title: 'Ek mesailer', sub: ekN ? `${ekN} kayıt · ${tl(r2(calc.ekfm * st.fmRate))} TL` : 'Çizelge dışı mesailer', right: `<em class="fold-v">${ekN ? num(calc.ekfm) + ' sa' : 'Yok'}</em>` }, ekRows().join(''), ekN > 0)
+      + fold('kes', { icon: 'gavel', color: kesN || T.k ? 'red' : 'gray', title: 'Kesintiler', sub: kesSub, right: `<em class="fold-v${kesN || T.k ? ' neg' : ''}">${kesN ? '−' + num(calc.kesSaat) + ' sa' : T.k ? '−' + tl0(T.cut) + ' ₺' : 'Yok'}</em>` }, kesBody, kesN > 0 || !!T.k)
+      + fold('act', { icon: 'bank', color: 'teal', title: 'Bordro karşılaştırma', sub: calc.actual ? `Yatan: ${tl(calc.actual)} TL` : 'Maaş yatınca tutarı yaz', right: actDiff != null ? `<em class="fold-v ${Math.abs(actDiff) < 5 || actDiff > 0 ? 'pos' : 'neg'}">${actDiff > 0 ? '+' : ''}${tl0(actDiff)} ₺</em>` : '' },
+        `<div class="pad"><label class="field"><span class="f-l">Hesabına yatan tutar</span><span class="inp"><input id="f_act" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Maaş yatınca yaz" value="${calc.actual ? tl(calc.actual) : ''}" onfocus="A.focusIn(this)" onchange="A.setActual(this.value)" ${KEYS_DOWN}><em>TL</em></span></label><p class="hint">Yatan tutarı yazarsan hesapla arasındaki fark ve kaç saat fazla mesaiye denk geldiği gösterilir.</p></div>`, !!calc.actual)
+      + `</div>`
       + secH('Rapor')
-      + `<div class="qa">${[['list', 'Ayrıntılı döküm', "A.push('detail',{draft:1})", 'blue'], ['pdf', 'PDF oluştur', 'A.pdfDraft()', 'red'], ['share', 'Paylaş', 'A.shareDraft()', 'green']].map(([i, t, a, c]) => `<button class="qa-b tap" onclick="${a}">${tile(i, c)}<span>${t}</span></button>`).join('')}</div>`
+      + `<div class="qa">${[['list', 'Döküm', "A.push('detail',{draft:1})", 'blue'], ['pdf', 'PDF', 'A.pdfDraft()', 'red'], ['share', 'Paylaş', 'A.shareDraft()', 'green']].map(([i, t, a, c]) => `<button class="qa-b tap" onclick="${a}">${tile(i, c)}<span>${t}</span></button>`).join('')}</div>`
       + `<p class="foot">Kaydettiğin aylar Geçmiş’e ve yıllık rapora eklenir. Aynı ayı yeniden kaydedersen güncellenir.</p>`;
   }
 
@@ -1647,12 +1748,19 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     const shAct = arg.draft ? 'A.shareDraft()' : `A.shareRec(${rec.id})`;
     const status = rec ? 'Kaydedildi · ' + dateTR(rec.created_at) : (saveState().done ? 'Kayıtlı hesap' : 'Henüz kaydedilmedi');
     let h = topBar(d.label, { back: 1, over: 'Ayrıntılı döküm', actions: iconBtn('share', shAct, 'Paylaş', 'soft') + (rec ? iconBtn('more', `A.recMenu(this,${rec.id})`, 'Diğer', 'soft') : '') })
-      + `<section class="hero sm"><div class="hero-top"><span class="pill static">${ic(rec ? 'check' : 'calc')}<span>${esc(status)}</span></span></div><div class="hero-cap">Tahmini net maaş</div><div class="hero-amt">${amtHtml(rep.total)}</div><div class="hero-stats"><div><span>Fazla mesai</span><b>${num(rep.r.totalFmHours)} sa</b></div><div><span>Bayram</span><b>${num(d.bayram || 0)} sa</b></div><div><span>Çalışılan</span><b>${num(d.shifts)} gün</b></div></div></section>`;
-    for (const s of rep.sections) h += secH(s.title) + card(...s.rows.map(([l, v, b]) => kv(l, v, { bold: b })));
+      + `<section class="hero sm"><div class="hero-top"><span class="pill static">${ic(rec ? 'check' : 'calc')}<span>${esc(status)}</span></span></div><div class="hero-cap">Tahmini net maaş</div><div class="hero-amt">${amtHtml(rep.total)}</div>${mixBar(rep.r, rep.icra ? rep.icra.cut : 0)}<div class="hero-stats"><div><span>Fazla mesai</span><b>${num(rep.r.totalFmHours)} sa</b></div><div><span>Bayram</span><b>${num(d.bayram || 0)} sa</b></div><div><span>Çalışılan</span><b>${num(d.shifts)} gün</b></div></div></section>`;
+    const SEC_IC = { 'Ay bilgisi': ['date', 'teal'], 'Saatler': ['schedule', 'purple'], 'Ödemeler': ['wallet', 'blue'], 'Kesintiler': ['gavel', 'red'] };
+    h += '<div class="folds">';
+    rep.sections.forEach((s, i) => {
+      const ico = SEC_IC[s.title] || ['list', 'gray'];
+      const sub = s.title === 'Ay bilgisi' ? `${d.label} · ${d.days} gün` : s.title === 'Saatler' ? `Fazla mesai ${num(rep.r.totalFmHours)} sa` : s.title === 'Ödemeler' ? (rep.icra ? 'İcra sonrası net ödeme' : 'Tahmini net ödeme') : `${s.rows.length} kalem`;
+      h += fold('dt' + i, { icon: ico[0], color: ico[1], title: s.title, sub, right: s.title === 'Ödemeler' ? `<em class="fold-v">${esc(rep.total)} ₺</em>` : '' }, s.rows.map(([l, v, b]) => kv(l, v, { bold: b })).join(''), true);
+    });
+    h += '</div>';
     if (rep.compare) {
       const c = rep.compare;
       const cls = Math.abs(c.diff) < 5 ? 'pos' : c.diff < 0 ? 'neg' : 'pos';
-      h += secH('Yatan maaş ile karşılaştırma') + card(...c.rows.map(([l, v, b]) => kv(l, v, { bold: b, cls: l === 'Fark' || l === 'Durum' ? cls : '' })));
+      h += `<div class="folds">${fold('dtc', { icon: 'bank', color: 'teal', title: 'Yatan maaş ile karşılaştırma', sub: c.rows[c.rows.length - 1][1], right: `<em class="fold-v ${cls}">${esc(c.rows[2][1])}</em>` }, c.rows.map(([l, v, b]) => kv(l, v, { bold: b, cls: l === 'Fark' || l === 'Durum' ? cls : '' })).join(''), true)}</div>`;
     }
     h += secH('Notlar') + notesCard(rep.notes);
     h += `<div class="btn-row">${btn('PDF oluştur', pdfAct, 'primary', 'pdf')}${btn('Paylaş', shAct, 'soft', 'share')}</div>`;
@@ -1663,11 +1771,12 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   function histItem(r) {
     const x = parseRow(r);
     const d = x && x.d;
-    const s = d ? `${num(d.shifts)} gün${d.izin ? ' · ' + num(d.izin) + ' izin' : ''} · FM ${num(x.r.totalFmHours)} sa${d.kesSaat ? ' · kesinti −' + num(d.kesSaat) + ' sa' : ''}${x.r.icra ? ' · icra −' + tl(x.r.icra) : ''}` : '';
+    const s = d ? `${num(d.shifts)} gün · FM ${num(x.r.totalFmHours)} sa` : '';
     let diff = '';
-    if (d && d.actual) { const df = r2(d.actual - r.total); diff = `<span class="badge-s ${Math.abs(df) < 5 || df > 0 ? 'pos' : 'neg'}">${df > 0 ? '+' : ''}${tl(df)}</span>`; }
-    const av = d && d.month ? AYLAR[d.month - 1].slice(0, 3) : '?';
-    return `<div class="swipe" data-id="${r.id}"><div class="sw-bg">${ic('del')}${ic('del')}</div><div class="row tap sw-row" onclick="A.openRec(${r.id})"><span class="mtile">${esc(av)}</span><div class="row-t"><b>${esc(r.title)}</b><span>${esc(s)}</span></div><div class="r-end"><b>${tl(r.total)} ₺</b>${diff}</div></div></div>`;
+    if (d && d.actual) { const df = r2(d.actual - r.total); diff = `<span class="badge-s ${Math.abs(df) < 5 || df > 0 ? 'pos' : 'neg'}">${df > 0 ? '+' : ''}${tl0(df)}</span>`; }
+    const tags = d ? [d.izin ? `${num(d.izin)} izin` : '', d.bayram ? `${num(d.bayram)} sa bayram` : '', d.kesSaat ? `−${num(d.kesSaat)} sa` : '', x.r.icra ? 'icra' : ''].filter(Boolean) : [];
+    const mn = d && d.month ? AYLAR[d.month - 1] : r.title;
+    return `<div class="swipe hcard" data-id="${r.id}"><div class="sw-bg">${ic('del')}${ic('del')}</div><div class="sw-row hc tap" onclick="A.openRec(${r.id})"><div class="hc-top"><span class="hc-m">${esc(mn)}</span>${diff}</div><b class="hc-a">${tl0(r.total)} <small>₺</small></b><span class="hc-s">${esc(s)}</span>${tags.length ? `<span class="hc-t">${tags.map((t) => `<i>${esc(t)}</i>`).join('')}</span>` : ''}</div></div>`;
   }
   function histView() {
     const rows = listHistory();
@@ -1681,9 +1790,9 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         const mo = (r) => { const x = parseRow(r); return (x && x.d.month) || 0; };
         for (const y of Object.keys(byYear).sort((a, b) => (+b || 0) - (+a || 0))) {
           const tot = byYear[y].reduce((a, r) => a + (r.total || 0), 0);
-          body += secH(String(y), `<em>${tl(tot)} ₺</em>`) + card(...byYear[y].sort((a, b) => mo(b) - mo(a)).map(histItem));
+          body += secH(String(y), `<em>${tl(tot)} ₺</em>`) + `<div class="hgrid">${byYear[y].sort((a, b) => mo(b) - mo(a)).map(histItem).join('')}</div>`;
         }
-        body += `<p class="foot">İpucu: Bir kaydı silmek için sağa ya da sola kaydır.</p>`;
+        body += `<p class="foot">İpucu: Bir ayı açmak için dokun, silmek için kartı sağa ya da sola kaydır.</p>`;
       }
     } else {
       const years = [...new Set(rows.map((r) => { const x = parseRow(r); return x && x.d.year; }).filter(Boolean))].sort((a, b) => b - a);
@@ -1698,8 +1807,8 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         const byM = {}; for (const it of y.items) byM[it.month] = it;
         const lastM = y.items[y.items.length - 1].month;
         body += secH('Aylık net') + card(`<div class="chart">${AYLAR.map((mn) => { const it = byM[mn]; const v = it ? parseNum(it.total) || 0 : 0; return `<div class="bar${it ? '' : ' none'}${mn === lastM ? ' last' : ''}"><span class="bv">${it ? Math.round(v / 1000) + 'b' : ''}</span><i style="height:${it ? Math.max(5, (v / maxT) * 78) : 3}%"></i><span class="bl">${mn.slice(0, 3)}</span></div>`; }).join('')}</div>`);
-        body += secH('Aylar') + card(...y.items.map((it) => `<div class="row"><span class="mtile">${esc(it.month.slice(0, 3))}</span><div class="row-t"><b>${esc(it.month)}</b><span>${it.shifts} gün · FM ${it.fm} sa${it.bayram !== '0' ? ' · Bayram ' + it.bayram + ' sa' : ''}</span></div><div class="r-end"><b>${it.total} ₺</b>${it.actual ? `<span class="badge-s ${it.diff < 0 ? 'neg' : 'pos'}">${it.diffText}</span>` : ''}</div></div>`));
-        body += secH('Özet') + card(...sr.map(([l, v, b]) => kv(l, v, { bold: b })));
+        body += `<div class="folds">` + fold('ym', { icon: 'list', color: 'blue', title: 'Aylar', sub: `${y.items.length} kayıtlı ay` }, [...y.items.map((it) => `<div class="row"><span class="mtile">${esc(it.month.slice(0, 3))}</span><div class="row-t"><b>${esc(it.month)}</b><span>${it.shifts} gün · FM ${it.fm} sa${it.bayram !== '0' ? ' · Bayram ' + it.bayram + ' sa' : ''}</span></div><div class="r-end"><b>${it.total} ₺</b>${it.actual ? `<span class="badge-s ${it.diff < 0 ? 'neg' : 'pos'}">${it.diffText}</span>` : ''}</div></div>`)].join(''), true)
+          + fold('ys', { icon: 'chart', color: 'gold', title: 'Yıl özeti', sub: 'Toplamlar ve ortalamalar' }, sr.map(([l, v, b]) => kv(l, v, { bold: b })).join(''), true) + `</div>`;
         body += `<div class="btn-row">${btn('Yıllık PDF oluştur', `A.pdfYear(${ui.year})`, 'primary', 'pdf')}</div>`;
         body += secH('Notlar') + notesCard(y.sums.notes);
       }
@@ -1722,33 +1831,33 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   function settingsView() {
     const pr = st.profile || {};
     const ver = nat('version') || window.__APP_VERSION || '';
+    const themeName = (THEMES.find((x) => x.v === (st.theme || 'system')) || THEMES[0]).t;
+    const cloud = TGS ? row({ icon: 'renew', color: 'green', title: 'Telegram bulut eşitleme', sub: cloudState === 'tamam' ? `Açık · son eşitleme ${timeTR(cloudAt)}` : cloudState === 'hata' ? 'Eşitlenemedi · tekrar denemek için dokun' : 'Açık · kayıtların Telegram’da saklanır', act: 'A.syncNow()' }) : '';
     return topBar('Ayarlar', { over: 'Uygulamayı kendine göre ayarla' })
-      + `<button class="profile tap" onclick="A.editName()"><span class="avatar">${esc(initials(pr.name))}</span><div class="row-t"><b>${esc(pr.name || 'Adını ekle')}</b><span>${esc(pr.role || 'Görevini seç')}</span></div>${ic('edit')}</button>`
-      + card(row({ icon: 'person', color: 'blue', title: 'Ad soyad', sub: pr.name || 'Ayarlanmadı', act: 'A.editName()' }),
-        row({ icon: 'shield', color: 'teal', title: 'Görev', sub: pr.role || 'Seçilmedi', act: 'A.pickRole()' }))
-      + `<p class="foot">Adın ve görevin PDF raporlarının başlığında görünür.</p>`
-      + secH('Maaş ve ücretler')
-      + card(specRow('net'), specRow('fmRate'), specRow('bayramRate'),
-        row({ icon: 'trend', color: 'green', title: 'Zam uygula', sub: 'Maaşı ve saat ücretlerini birlikte artır', act: 'A.raise()' }),
-        row({ icon: 'history', color: 'gray', title: 'Ücret geçmişi', sub: (st.rateLog && st.rateLog.length) ? `Son: ${st.rateLog[0].reason} · ${dateTR(st.rateLog[0].at)}` : 'Zam ve ücret değişikliklerini gör, geri al', act: "A.push('rates')" }))
-      + `<p class="foot">Eski kayıtlar değişmez; her kayıt kaydedildiği andaki ücretlerle saklanır.</p>`
-      + secH('Kesintiler')
-      + card(row({ icon: 'gavel', color: icraOf(st) ? 'red' : 'gray', title: 'İcra kesintisi', sub: icraOf(st) ? `Açık · net ödemeden ${icraLabel(st.icra)} oranında kesiliyor` : 'Kapalı', act: 'A.editIcra()' }))
-      + `<p class="foot">Maaşına haciz (icra) uygulanıyorsa aç. Genellikle maaşın dörtte biri (1/4) kesilir.</p>`
-      + secH('Hesap kuralları')
-      + card(specRow('shiftHours'), specRow('leaveHours'),
-        row({ icon: 'tune', color: 'gray', title: 'Ay kuralları', sub: 'Fazla mesai sınırı, şirket eki, kesinti', act: "A.push('rules')" }))
-      + secH('Görünüm')
-      + card(row({ icon: 'theme', color: 'purple', title: 'Tema', sub: (THEMES.find((x) => x.v === (st.theme || 'system')) || THEMES[0]).t, act: 'A.pickTheme()' }))
-      + secH('Uygulama')
-      + card(row({ icon: 'book', color: 'gold', title: 'Nasıl kullanılır?', sub: 'Adım adım kullanım rehberi', act: "A.push('guide')" }),
-        row({ icon: 'help', color: 'blue', title: 'Nasıl hesaplanır?', sub: 'Formüller ve örnek hesaplar', act: "A.push('info')" }),
-        row({ icon: 'info', color: 'gray', title: 'Hakkında', sub: 'Sürüm ve geliştirici', act: "A.push('about')" }))
-      + secH('Veriler')
-      + (TGS ? card(row({ icon: 'renew', color: 'green', title: 'Telegram bulut eşitleme', sub: cloudState === 'tamam' ? `Açık · son eşitleme ${timeTR(cloudAt)}` : cloudState === 'hata' ? 'Eşitlenemedi · tekrar denemek için dokun' : 'Açık · kayıtların Telegram’da saklanır', act: 'A.syncNow()' })) + '<div style="height:10px"></div>' : '')
-      + card(row({ icon: 'upload', color: 'teal', title: 'Verileri yedekle', sub: 'JSON yedek dosyası oluştur', act: 'A.backup()' }),
-        row({ icon: 'download', color: 'blue', title: 'Yedekten geri yükle', sub: 'JSON yedek dosyasını seç', act: 'A.restore()' }),
-        row({ icon: 'reset', color: 'red', title: 'Varsayılanlara dön', sub: 'Ücretler ve kurallar sıfırlanır', act: 'A.resetSettings()', cls: 'danger' }))
+      + `<section class="profile"><button class="pf-main tap" onclick="A.editName()"><span class="avatar">${esc(initials(pr.name))}</span><div class="row-t"><b>${esc(pr.name || 'Adını ekle')}</b><span>PDF raporlarının başlığında görünür</span></div>${ic('edit')}</button><button class="pf-role tap" onclick="A.pickRole()">${ic('shield')}<span>${esc(pr.role || 'Görevini seç')}</span>${ic('expand')}</button></section>`
+      + `<div class="grid3">${[['wallet', 'blue', 'Net maaş', tl0(st.net) + ' ₺', "A.editS('net')"], ['schedule', 'purple', 'Fazla mesai', tl(st.fmRate) + ' ₺/sa', "A.editS('fmRate')"], ['star', 'gold', 'Bayram', tl(st.bayramRate) + ' ₺/sa', "A.editS('bayramRate')"]].map(([i, c, l, v, a]) => `<button class="mini tap" onclick="${a}">${tile(i, c)}<span>${l}</span><b>${esc(v)}</b></button>`).join('')}</div>`
+      + `<div class="folds">`
+      + fold('s_pay', { icon: 'trend', color: 'green', title: 'Zam ve ücret geçmişi', sub: (st.rateLog && st.rateLog.length) ? `Son: ${st.rateLog[0].reason} · ${dateTR(st.rateLog[0].at)}` : 'Zam uygula, eski ücretlere dön' },
+        row({ icon: 'trend', color: 'green', title: 'Zam uygula', sub: 'Maaşı ve saat ücretlerini birlikte artır', act: 'A.raise()' })
+        + row({ icon: 'history', color: 'gray', title: 'Ücret geçmişi', sub: 'Zam ve ücret değişikliklerini gör, geri al', act: "A.push('rates')" })
+        + `<p class="fnote">Eski kayıtlar değişmez; her kayıt kaydedildiği andaki ücretlerle saklanır.</p>`, false)
+      + fold('s_kes', { icon: 'gavel', color: icraOf(st) ? 'red' : 'gray', title: 'İcra kesintisi', sub: icraOf(st) ? `Açık · ${icraLabel(st.icra)} oranında` : 'Kapalı', right: icraOf(st) ? `<em class="fold-v neg">${esc(icraLabel(st.icra))}</em>` : '' },
+        row({ icon: 'gavel', color: icraOf(st) ? 'red' : 'gray', title: icraOf(st) ? 'Kesintiyi değiştir' : 'İcra kesintisi ekle', sub: icraOf(st) ? `Net ödemeden ${icraLabel(st.icra)} oranında kesiliyor` : 'Kapalı', act: 'A.editIcra()' })
+        + `<p class="fnote">Maaşına haciz (icra) uygulanıyorsa aç. Genellikle maaşın dörtte biri (1/4) kesilir.</p>`, false)
+      + fold('s_rules', { icon: 'tune', color: 'blue', title: 'Hesap kuralları', sub: `Vardiya ${num(st.shiftHours)} sa · izin günü ${num(st.leaveHours)} sa` },
+        specRow('shiftHours') + specRow('leaveHours') + row({ icon: 'tune', color: 'gray', title: 'Ay kuralları', sub: 'Fazla mesai sınırı ve şirket eki', act: "A.push('rules')" }), false)
+      + fold('s_look', { icon: 'theme', color: 'purple', title: 'Görünüm', sub: `Tema: ${themeName}` },
+        row({ icon: 'theme', color: 'purple', title: 'Tema', sub: themeName, act: 'A.pickTheme()' }), false)
+      + fold('s_app', { icon: 'help', color: 'gold', title: 'Yardım ve hakkında', sub: 'Rehber, formüller, sürüm' },
+        row({ icon: 'book', color: 'gold', title: 'Nasıl kullanılır?', sub: 'Adım adım kullanım rehberi', act: "A.push('guide')" })
+        + row({ icon: 'help', color: 'blue', title: 'Nasıl hesaplanır?', sub: 'Formüller ve örnek hesaplar', act: "A.push('info')" })
+        + row({ icon: 'info', color: 'gray', title: 'Hakkında', sub: 'Sürüm ve geliştirici', act: "A.push('about')" }), false)
+      + fold('s_data', { icon: 'upload', color: 'teal', title: 'Veriler ve yedek', sub: `${db.history.length} kayıtlı ay · yedekle, geri yükle` },
+        cloud
+        + row({ icon: 'upload', color: 'teal', title: 'Verileri yedekle', sub: 'JSON yedek dosyası oluştur', act: 'A.backup()' })
+        + row({ icon: 'download', color: 'blue', title: 'Yedekten geri yükle', sub: 'JSON yedek dosyasını seç', act: 'A.restore()' })
+        + row({ icon: 'reset', color: 'red', title: 'Varsayılanlara dön', sub: 'Ücretler ve kurallar sıfırlanır', act: 'A.resetSettings()', cls: 'danger' }), false)
+      + `</div>`
       + `<p class="foot center">Güvenlik Maaş Hesaplama${ver ? ' · Sürüm ' + esc(ver) : ''}<br>MGLabs by Mahsun GÜNEŞ</p>`;
   }
   const RULE_NAMES = { limit: ['Fazla mesai sınırı', 'Bu saatin üzeri fazla mesai sayılır'], bonus: ['Şirket eki', 'Şirketin eklediği saat'], drop: ['Kesinti', 'Yıllık izin olsa da olmasa da düşülen saat'] };
@@ -2209,6 +2318,12 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     year(y) { ui.year = y; haptic(); rerenderKeep(); },
     pdfYear(year) { const y = buildYear(listHistory(), year); sharePdf(PDF.yearlyPdf(year, y.items, y.sums, meta()), `Yillik_Maas_Ozeti_${year}`); },
     acc(i) { const el = $('acc_' + i); if (el) { el.classList.toggle('open'); haptic(); } },
+    fold(id) {
+      const el = $('fd_' + id); if (!el) return;
+      FOLD[id] = el.classList.toggle('open');
+      try { localStorage.setItem('maasHesap.ui', JSON.stringify(FOLD)); } catch (e) {}
+      haptic();
+    },
     showOnb() { showOnboarding(true); },
 
     async editIcra() {
