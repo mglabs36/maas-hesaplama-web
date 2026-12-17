@@ -493,6 +493,252 @@ html.dark .mini{box-shadow:inset 0 0 0 1px var(--line)}
 .mini span{font-size:12px;font-weight:600;color:var(--text2)}
 .mini b{font-size:14.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .qa-b span{font-size:14px}
+
+/* ===================================================================
+   RENK TEMALARI (yalnızca görünüş; her temanın açık ve koyu hâli var)
+   =================================================================== */
+html[data-palette=orman]{--bg:#ebefec;--card:#f8faf8;--card2:#edf1ee;--line:#dde5df;--brand:#3f7a5c;--brand2:#2f5d46;--brandSoft:#e2efe7;--hero1:#4d8466;--hero2:#3b6b52;--hero3:#2c5440;--heroShadow:0 10px 26px rgba(44,84,64,.20);--bar:#2f5442}
+html.dark[data-palette=orman]{--bg:#121614;--card:#191e1b;--card2:#202622;--line:#2a322d;--brand:#8cc5a3;--brand2:#6faa88;--brandSoft:#1c2a22;--onBrand:#101511;--hero1:#2f4d3d;--hero2:#263f32;--hero3:#1d3127;--bar:#121614}
+html[data-palette=gece]{--bg:#eaefef;--card:#f8fbfb;--card2:#ecf2f2;--line:#dbe5e6;--brand:#2f7f86;--brand2:#24656b;--brandSoft:#dff0f1;--hero1:#3a8a90;--hero2:#2e7177;--hero3:#23595e;--heroShadow:0 10px 26px rgba(35,89,94,.20);--bar:#23595e}
+html.dark[data-palette=gece]{--bg:#111617;--card:#181f20;--card2:#1f2728;--line:#2a3435;--brand:#7fc9cf;--brand2:#62adb3;--brandSoft:#172a2c;--onBrand:#0f1617;--hero1:#24494d;--hero2:#1d3d40;--hero3:#163033;--bar:#111617}
+html[data-palette=lavanta]{--bg:#eeedf3;--card:#f9f8fc;--card2:#efedf5;--line:#e2dfec;--brand:#6b5aa6;--brand2:#54468a;--brandSoft:#ebe7f5;--hero1:#7a69b3;--hero2:#63549a;--hero3:#4c4080;--heroShadow:0 10px 26px rgba(76,64,128,.20);--bar:#4b3f7e}
+html.dark[data-palette=lavanta]{--bg:#141319;--card:#1c1a23;--card2:#23202c;--line:#2f2b3a;--brand:#b3a6e3;--brand2:#998bcc;--brandSoft:#241f35;--onBrand:#15131c;--hero1:#3e355e;--hero2:#332b4f;--hero3:#282240;--bar:#141319}
+html[data-palette=gul]{--bg:#f1ecee;--card:#fbf8f9;--card2:#f3ecef;--line:#e7dce0;--brand:#b2566e;--brand2:#8e4357;--brandSoft:#f6e6eb;--hero1:#bf6a80;--hero2:#a3566b;--hero3:#7f4253;--heroShadow:0 10px 26px rgba(127,66,83,.20);--bar:#7d4152}
+html.dark[data-palette=gul]{--bg:#171214;--card:#1f191b;--card2:#282023;--line:#352a2e;--brand:#e39aac;--brand2:#c97f91;--brandSoft:#2e1d23;--onBrand:#1a1113;--hero1:#573341;--hero2:#472a35;--hero3:#38212a;--bar:#171214}
+html[data-palette=gunbatimi]{--bg:#f1ece8;--card:#fbf8f6;--card2:#f2ece8;--line:#e6dcd5;--brand:#b5603e;--brand2:#8f4a2f;--brandSoft:#f6e7df;--hero1:#c27352;--hero2:#a65c3e;--hero3:#82452e;--heroShadow:0 10px 26px rgba(130,69,46,.20);--bar:#7f442d}
+html.dark[data-palette=gunbatimi]{--bg:#171312;--card:#1f1a18;--card2:#27201d;--line:#342b27;--brand:#e3a283;--brand2:#c98667;--brandSoft:#2e211b;--onBrand:#1a1210;--hero1:#5b3a2c;--hero2:#4a2f24;--hero3:#3a251c;--bar:#171312}
+html[data-palette=kum]{--bg:#f3eee4;--card:#fbf8f1;--card2:#f2ecdf;--line:#e5dccb;--text:#3a3226;--text2:#6b604f;--text3:#958a77;--brand:#8a6a3d;--brand2:#6d5330;--brandSoft:#f1e8d8;--hero1:#9c7b4b;--hero2:#82653c;--hero3:#67502f;--heroShadow:0 10px 26px rgba(103,80,47,.20);--bar:#67502f}
+html.dark[data-palette=kum]{--bg:#16130f;--card:#1e1a15;--card2:#26211b;--line:#332c23;--text:#e8dfcf;--text2:#b3a891;--text3:#7f7562;--brand:#d6b98a;--brand2:#bb9e70;--brandSoft:#2b2419;--onBrand:#17130e;--hero1:#4d3f2b;--hero2:#403424;--hero3:#33291d;--bar:#16130f}
+html[data-palette=grafit]{--bg:#ecedee;--card:#fafafa;--card2:#f0f1f2;--line:#e1e3e5;--brand:#4b5563;--brand2:#374151;--brandSoft:#e8eaed;--hero1:#5b6470;--hero2:#474f5a;--hero3:#343a43;--heroShadow:0 10px 26px rgba(52,58,67,.20);--bar:#343a43}
+html.dark[data-palette=grafit]{--bg:#121314;--card:#1b1c1e;--card2:#232427;--line:#2e3033;--brand:#c4c9d0;--brand2:#a9afb7;--brandSoft:#262a2f;--onBrand:#141516;--hero1:#3a3f46;--hero2:#30343a;--hero3:#26292e;--bar:#121314}
+html:not(.dark) .top.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+html.dark .top.scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+
+/* ===================================================================
+   1) KARTLAR görünümü: kompakt sayaçlar ve gün çubuğu
+   =================================================================== */
+.sec-h em{text-transform:none;letter-spacing:0}
+.cnt3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
+.cnt{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 10px 10px;border-radius:20px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .cnt{box-shadow:inset 0 0 0 1px var(--line)}
+.cnt-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden}
+.cnt-h .ic{width:16px;height:16px;flex:none}
+.c-blue .cnt-h .ic{color:var(--t-blue)}.c-green .cnt-h .ic{color:var(--t-green)}.c-gold .cnt-h .ic{color:var(--t-gold)}
+.cnt-v{display:flex;align-items:baseline;gap:3px;cursor:text}
+.cnt-v input{width:100%;min-width:0;border:0;outline:none;background:none;padding:0;font-family:"InterDisplay","Inter",sans-serif;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.6px;color:var(--text);font-variant-numeric:tabular-nums}
+.cnt-v input:focus{color:var(--brand)}
+.cnt-v em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px}
+.cnt-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cnt-b .st-b{width:auto;height:34px;border-radius:11px;background:var(--card2);box-shadow:none}
+.cnt-b .st-b .ic{width:17px;height:17px}
+.c-blue{border-top:3px solid var(--t-blue)}.c-green{border-top:3px solid var(--t-green)}.c-gold{border-top:3px solid var(--t-gold)}
+.cnt.c-blue,.cnt.c-green,.cnt.c-gold{border-top:0;background-image:linear-gradient(var(--card),var(--card))}
+.cnt.c-blue{box-shadow:var(--shadow),inset 0 0 0 1px var(--line),inset 0 3px 0 var(--t-blue)}
+.cnt.c-green{box-shadow:var(--shadow),inset 0 0 0 1px var(--line),inset 0 3px 0 var(--t-green)}
+.cnt.c-gold{box-shadow:var(--shadow),inset 0 0 0 1px var(--line),inset 0 3px 0 var(--t-gold)}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 16px 0;padding:8px 8px 8px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .dbar{box-shadow:inset 0 0 0 1px var(--line)}
+.dbar>span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text2);white-space:nowrap}
+.dbar>span .ic{width:17px;height:17px;color:var(--t-teal)}
+.dbar-s{display:flex;gap:4px;padding:3px;border-radius:13px;background:var(--card2)}
+.dbar-s button{width:40px;height:34px;border-radius:10px;font-size:14px;font-weight:700;color:var(--text2);text-align:center;font-variant-numeric:tabular-nums}
+.dbar-s button.on{background:var(--brand);color:var(--onBrand)}
+.lookbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px 12px 16px;border-radius:22px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .lookbtn{box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ===================================================================
+   2) LİSTE görünümü: düz, iOS ayarları gibi
+   =================================================================== */
+.lhero{margin:2px 16px 0;padding:18px 18px 16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.lh-cap{font-size:13px;font-weight:600;color:var(--text2)}
+.lh-amt{margin:2px 0 14px;font-family:"InterDisplay","Inter",sans-serif;font-size:40px;line-height:48px;font-weight:700;letter-spacing:-1.2px;color:var(--brand);font-variant-numeric:tabular-nums}
+.lh-amt small{font-size:22px;opacity:.7}
+.lhero .mix{background:var(--card2)}
+.lhero .mix i.base,.lhero .mix-l i.base{background:var(--text3)}
+.lhero .mix-l{color:var(--text2)}
+.lhero .hero-stats{background:var(--card2);color:var(--text)}
+.lhero .hero-stats>div+div{border-left-color:var(--line)}
+html[data-layout=liste] .card,html[data-layout=liste] .fold,html[data-layout=liste] .period,html[data-layout=liste] .lookbtn,html[data-layout=liste] .qa-b,html[data-layout=liste] .hc,html[data-layout=liste] .mini{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+html[data-layout=liste] .sec-h{text-transform:none;letter-spacing:-.1px;font-size:14px;color:var(--text2);font-weight:600}
+html[data-layout=liste] .hero,html[data-layout=liste] .profile{border-radius:16px;box-shadow:none}
+html[data-layout=liste] .navbar{border-radius:0;left:0;right:0;bottom:0;height:calc(var(--nav-h) + var(--sab));padding-bottom:var(--sab);box-shadow:inset 0 1px 0 var(--line)}
+html[data-layout=liste] .fab{bottom:calc(var(--nav-h) + 14px + var(--sab))}
+html[data-layout=liste] #snack{bottom:calc(var(--nav-h) + 12px + var(--sab))}
+
+/* ===================================================================
+   3) KADRAN görünümü: halka grafik ve yuvarlak sayaçlar
+   =================================================================== */
+.khero{margin:2px 16px 0;padding:18px 16px 16px;border-radius:28px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);text-align:center}
+html.dark .khero{box-shadow:inset 0 0 0 1px var(--line)}
+.ring{position:relative;width:216px;height:216px;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16;stroke-linecap:round}
+.rg-bg{stroke:var(--card2)}
+.rg-base{stroke:var(--brand)}.rg-fm{stroke:#7fa6d8}.rg-bay{stroke:#d6a446}.rg-cut{stroke:#d97c77}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-c span{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px}
+.ring-c b{font-family:"InterDisplay","Inter",sans-serif;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-1px;color:var(--text);font-variant-numeric:tabular-nums}
+.ring-c b small{font-size:15px;color:var(--text3);letter-spacing:-.2px}
+.ring-c em{font-style:normal;font-size:13px;font-weight:600;color:var(--text3)}
+.rg-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:8px 0 14px;font-size:12px;font-weight:600;color:var(--text2)}
+.rg-leg span{display:inline-flex;align-items:center;gap:6px}
+.rg-leg i{width:9px;height:9px;border-radius:50%}
+.rg-leg i.base{background:var(--brand)}.rg-leg i.fm{background:#7fa6d8}.rg-leg i.bay{background:#d6a446}.rg-leg i.cut{background:#d97c77}
+.fmbar{padding:12px 14px;border-radius:18px;background:var(--card2);text-align:left}
+.fmbar-t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text2)}
+.fmbar-t b{color:var(--text);font-variant-numeric:tabular-nums}.fmbar-t b.acc{color:var(--brand)}
+.fmbar-p{height:8px;margin:8px 0;border-radius:6px;background:var(--line);overflow:hidden}
+.fmbar-p i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--brand2),var(--brand))}
+.dials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 16px 0}
+.dial{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;gap:6px;padding:12px 6px 10px;border-radius:24px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+html.dark .dial{box-shadow:inset 0 0 0 1px var(--line)}
+.dl-v{width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:text;box-shadow:inset 0 0 0 5px var(--card2)}
+.c-blue .dl-v{box-shadow:inset 0 0 0 5px var(--t-blueS),0 0 0 2px var(--t-blue)}
+.c-green .dl-v{box-shadow:inset 0 0 0 5px var(--t-greenS),0 0 0 2px var(--t-green)}
+.c-gold .dl-v{box-shadow:inset 0 0 0 5px var(--t-goldS),0 0 0 2px var(--t-gold)}
+.dial.c-blue,.dial.c-green,.dial.c-gold{border-top:0}
+.dl-v input{width:64px;border:0;outline:none;background:none;padding:0;text-align:center;font-family:"InterDisplay","Inter",sans-serif;font-size:24px;line-height:28px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.dl-v em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px}
+.dl-bs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:0 4px}
+.dl-b{height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--text)}
+.dl-b .ic{width:16px;height:16px}
+.dl-l{font-size:12.5px;font-weight:600;color:var(--text2)}
+html[data-layout=kadran] .card,html[data-layout=kadran] .fold,html[data-layout=kadran] .period,html[data-layout=kadran] .qa-b,html[data-layout=kadran] .dbar,html[data-layout=kadran] .lookbtn{border-radius:28px}
+html[data-layout=kadran] .seg4 button,html[data-layout=kadran] .dbar-s button,html[data-layout=kadran] .mstrip button,html[data-layout=kadran] .btn{border-radius:999px}
+html[data-layout=kadran] .tile{border-radius:50%}
+
+/* ===================================================================
+   4) SADE görünümü: kart yok, büyük yazı, ince çizgiler
+   =================================================================== */
+.shero{padding:4px 22px 8px}
+.sh-m{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.sh-m button{height:36px;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.sh-m button .ic{width:22px;height:22px}
+.sh-lab{font-size:15px;font-weight:700;color:var(--brand)!important;padding:0 6px}
+.sh-cap{font-size:13px;font-weight:500;color:var(--text3)}
+.sh-amt{margin:0 0 16px;font-family:"InterDisplay","Inter",sans-serif;font-size:56px;line-height:62px;font-weight:700;letter-spacing:-2px;color:var(--text);font-variant-numeric:tabular-nums}
+.sh-amt small{font-size:26px;color:var(--text3);letter-spacing:-.5px}
+.shero .mix{background:var(--line);height:4px}
+.shero .mix i.base,.shero .mix-l i.base{background:var(--text3)}
+.shero .mix-l{color:var(--text2)}
+.shero .hero-stats{background:none;padding:6px 0;box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line);border-radius:0}
+.shero .hero-stats>div{align-items:flex-start;text-align:left;padding:0}
+.shero .hero-stats>div+div{border-left:0}
+.shero .hero-stats span{color:var(--text3);opacity:1}
+.plist{margin:10px 22px 0}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;box-shadow:inset 0 -1px 0 var(--line)}
+.prow-t{display:flex;flex-direction:column}
+.prow-t b{font-size:16px;font-weight:600}
+.prow-t span{font-size:12px;color:var(--text3)}
+.prow-c{display:flex;align-items:center;gap:2px}
+.prow-c input{width:56px;border:0;outline:none;background:none;text-align:center;font-family:"InterDisplay","Inter",sans-serif;font-size:26px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.pl-b{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pl-b .ic{width:16px;height:16px}
+.prow-d{display:flex;gap:2px}
+.prow-d button{width:36px;height:32px;font-size:15px;font-weight:600;color:var(--text3);text-align:center;border-radius:8px}
+.prow-d button.on{color:var(--brand);box-shadow:inset 0 -2px 0 var(--brand);border-radius:0}
+.plinks{display:flex;gap:18px;padding:22px 22px 0}
+.plinks button{font-size:15px;font-weight:600;color:var(--brand)}
+html[data-layout=sade] .card,html[data-layout=sade] .fold,html[data-layout=sade] .period,html[data-layout=sade] .lookbtn,html[data-layout=sade] .mini,html[data-layout=sade] .hc,html[data-layout=sade] .qa-b,html[data-layout=sade] .seg2{background:transparent;box-shadow:inset 0 -1px 0 var(--line);border-radius:0}
+html[data-layout=sade] .folds{margin:4px 22px 0;gap:0}
+html[data-layout=sade] .fold-h{padding-left:0;padding-right:0}
+html[data-layout=sade] .fold-h .tile,html[data-layout=sade] .lookbtn .tile{background:none;width:26px}
+html[data-layout=sade] .fold-b{box-shadow:none}
+html[data-layout=sade] .card,html[data-layout=sade] .lookbtn{margin-left:22px;margin-right:22px}
+html[data-layout=sade] .card .row,html[data-layout=sade] .card .kv{padding-left:0;padding-right:0}
+html[data-layout=sade] .hero,html[data-layout=sade] .profile{background:transparent;color:var(--text);box-shadow:none;border-radius:0;margin-left:6px;margin-right:6px}
+html[data-layout=sade] .hero .mix i.base,html[data-layout=sade] .hero .mix-l i.base{background:var(--text3)}
+html[data-layout=sade] .hero .hero-stats,html[data-layout=sade] .profile .pf-role,html[data-layout=sade] .hero .pill,html[data-layout=sade] .hero .badge{background:var(--card2)}
+html[data-layout=sade] .avatar{background:var(--card2);color:var(--brand)}
+html[data-layout=sade] .navbar{box-shadow:inset 0 0 0 1px var(--line);background:var(--bg)}
+html[data-layout=sade] .ibtn.soft{box-shadow:none;background:transparent}
+html[data-layout=sade] .sec-h{padding-left:22px}
+html[data-layout=sade] .hgrid,html[data-layout=sade] .grid3{margin:0 22px}
+html[data-layout=sade] .hc{padding-left:0}
+
+/* ===================================================================
+   5) FİŞ görünümü: kasa fişi
+   =================================================================== */
+.rcpt{position:relative;margin:4px 16px 0;padding:20px 18px 26px;background:#fbfaf6;color:#2a2a28;font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;font-size:13px;line-height:19px;box-shadow:0 6px 18px rgba(0,0,0,.08);border-radius:4px 4px 0 0;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x}
+html.dark .rcpt{background:#24231f;color:#e9e6dc}
+.rc-h{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.rc-h b{font-size:15px;letter-spacing:2px}
+.rc-h span{font-size:12px;opacity:.7}
+.rc-cut{height:0;margin:12px 0;border-top:1.5px dashed currentColor;opacity:.35}
+.rc-sec{font-size:11px;font-weight:700;letter-spacing:2px;opacity:.6;margin:4px 0 6px}
+.rl{display:flex;align-items:baseline;gap:6px;width:100%;padding:3px 0;font:inherit;color:inherit;text-align:left}
+.rl span{flex:none;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl i{flex:1;min-width:10px;border-bottom:1.5px dotted currentColor;opacity:.3;transform:translateY(-4px)}
+.rl b{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.rl.dim{opacity:.6;font-size:12px}
+.rl.neg b,.rl.neg span{color:#b4473f}.rl.pos b{color:#2f7d52}
+html.dark .rl.neg b,html.dark .rl.neg span{color:#e88f88}html.dark .rl.pos b{color:#7cc99c}
+.rl.tot{font-size:16px;padding:6px 0}
+.rl.tot b{font-size:19px}
+.ri{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.ri>span{flex:1;min-width:0}
+.ri-c{display:flex;align-items:center;gap:4px}
+.ri-c input{width:46px;border:0;outline:none;background:none;padding:0;text-align:right;font:inherit;font-size:17px;font-weight:700;color:inherit}
+.ri-c.wide input{width:120px}
+.ri-c em{font-style:normal;font-size:11px;opacity:.6;width:30px}
+.ri-b{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);color:inherit}
+html.dark .ri-b{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.ri-b .ic{width:15px;height:15px}
+.ri-d{display:flex;gap:4px}
+.ri-d button{width:34px;height:30px;border-radius:6px;font:inherit;font-weight:700;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+html.dark .ri-d button{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.15)}
+.ri-d button.on{background:#2a2a28;color:#fbfaf6}
+html.dark .ri-d button.on{background:#e9e6dc;color:#24231f}
+.rc-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.rc-acts button{height:30px;padding:0 10px;border-radius:6px;font:inherit;font-size:12px;font-weight:700;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.2)}
+html.dark .rc-acts button{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.rc-f{margin-top:14px;text-align:center;font-size:11px;opacity:.55}
+.rc-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 16px 0}
+.rc-btns button{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--text)}
+.rc-btns .ic{width:18px;height:18px;color:var(--brand)}
+html[data-layout=fis] .kv .v,html[data-layout=fis] .hc-a,html[data-layout=fis] .r-end b,html[data-layout=fis] .mini b,html[data-layout=fis] .hero-amt,html[data-layout=fis] .hero-stats b{font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;letter-spacing:-.5px}
+html[data-layout=fis] .card,html[data-layout=fis] .fold,html[data-layout=fis] .period,html[data-layout=fis] .hc,html[data-layout=fis] .mini,html[data-layout=fis] .lookbtn{border-radius:8px}
+html[data-layout=fis] .hero,html[data-layout=fis] .profile{border-radius:10px}
+
+/* ===================================================================
+   GÖRÜNÜM VE TEMA SEÇİCİ (başlatıcı gibi)
+   =================================================================== */
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}
+.lcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 10px 12px;border-radius:20px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);text-align:left}
+html.dark .lcard{box-shadow:inset 0 0 0 1px var(--line)}
+.lcard.on{box-shadow:inset 0 0 0 2px var(--brand)}
+.lcard b{font-size:15px;margin-top:8px}
+.lcard>span:not(.lprev):not(.lok){font-size:12px;line-height:16px;color:var(--text2)}
+.lok{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand);color:var(--onBrand)}
+.lok .ic{width:16px;height:16px}
+.lprev{display:flex;flex-direction:column;gap:5px;width:100%;height:136px;padding:10px;border-radius:14px;background:var(--bg);overflow:hidden}
+.lprev i{display:block;flex:none}
+.lprev u{display:block;text-decoration:none}
+.p-hero{height:42px;border-radius:9px;background:linear-gradient(150deg,var(--hero1),var(--hero3))}
+.p-row3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;height:30px}
+.p-row3 u{border-radius:7px;background:var(--card);box-shadow:inset 0 2px 0 var(--brand)}
+.p-row3.dot{height:34px}.p-row3.dot u{border-radius:50%;width:30px;height:30px;margin:auto;box-shadow:inset 0 0 0 3px var(--brand);background:none}
+.p-bar{height:12px;border-radius:6px;background:var(--card)}
+.p-card{height:14px;border-radius:6px;background:var(--card)}
+.p-big{height:34px;border-radius:7px;background:var(--card);box-shadow:inset 6px 0 0 var(--brand)}
+.p-list{display:flex!important;flex-direction:column;border-radius:7px;background:var(--card);overflow:hidden}
+.p-list u{height:10px;box-shadow:inset 0 -1px 0 var(--line)}
+.p-ring{width:62px;height:62px;margin:2px auto 4px;border-radius:50%;background:conic-gradient(var(--brand) 0 62%,#7fa6d8 0 84%,#d6a446 0 100%);-webkit-mask:radial-gradient(circle 21px,#0000 98%,#000);mask:radial-gradient(circle 21px,#0000 98%,#000)}
+.p-txt{height:8px;border-radius:3px;background:var(--text3);opacity:.5}
+.p-txt.w1{width:40%}.p-txt.w2{width:80%}.p-txt.big{height:22px;opacity:.9;background:var(--text)}
+.p-line{height:14px;box-shadow:inset 0 -1px 0 var(--line)}
+.p-rc{display:flex!important;flex-direction:column;gap:5px;height:118px;padding:8px;background:#fbfaf6;border-radius:3px}
+html.dark .p-rc{background:#24231f}
+.p-rc u{height:5px;border-bottom:1.5px dotted rgba(120,120,110,.6)}
+.p-rc u.b{height:8px;background:rgba(120,120,110,.5);border:0}
+.p-rc s{height:0;border-top:1.5px dashed rgba(120,120,110,.6);text-decoration:none}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 16px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;font-size:11.5px;font-weight:600;color:var(--text2);text-align:center;line-height:14px}
+.pcard.on{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--text)}
+.sw{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.sw .ic{width:20px;height:20px}
+.seg3{margin:0 16px}
 </style></head>
 <body><div class="sbar"></div><main id="main"></main>
 <script>
@@ -1355,6 +1601,24 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
   });
 
   // ================= TEMA =================
+  // Görünümler (ekran düzeni) ve renk temaları: yalnızca görünüşü değiştirir, hesaba dokunmaz
+  const LAYOUTS = [
+    { v: 'kartlar', t: 'Kartlar', d: 'Renkli özet kart, kompakt sayaç kartları' },
+    { v: 'liste', t: 'Liste', d: 'Sade, düzenli satırlar; ayarlar gibi' },
+    { v: 'kadran', t: 'Kadran', d: 'Halka grafik ve yuvarlak sayaçlar' },
+    { v: 'sade', t: 'Sade', d: 'Kart yok; büyük yazı, ince çizgiler' },
+    { v: 'fis', t: 'Fiş', d: 'Kasa fişi gibi; satır satır hesap' },
+  ];
+  const PALETTES = [
+    { v: 'okyanus', t: 'Okyanus', c: ['#46699c', '#2a4265'] },
+    { v: 'orman', t: 'Orman', c: ['#4d8466', '#2c5440'] },
+    { v: 'gece', t: 'Deniz', c: ['#3a8a90', '#23595e'] },
+    { v: 'lavanta', t: 'Lavanta', c: ['#7a69b3', '#4c4080'] },
+    { v: 'gul', t: 'Gül', c: ['#bf6a80', '#7f4253'] },
+    { v: 'gunbatimi', t: 'Gün batımı', c: ['#c27352', '#82452e'] },
+    { v: 'kum', t: 'Kum (göz dostu)', c: ['#9c7b4b', '#67502f'] },
+    { v: 'grafit', t: 'Grafit', c: ['#5b6470', '#343a43'] },
+  ];
   let DARK = false, scrolled = false;
   const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1362,6 +1626,8 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     const mode = st.theme || 'system';
     DARK = mode === 'dark' || (mode === 'system' && (TG ? TG.colorScheme === 'dark' : !!(darkMQ && darkMQ.matches)));
     document.documentElement.classList.toggle('dark', DARK);
+    document.documentElement.dataset.palette = PALETTES.some((x) => x.v === st.palette) ? st.palette : 'okyanus';
+    document.documentElement.dataset.layout = LAYOUTS.some((x) => x.v === st.layout) ? st.layout : 'kartlar';
     document.documentElement.style.colorScheme = DARK ? 'dark' : 'light';
     syncBars();
   }
@@ -1423,6 +1689,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     minus: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z',
     gavel: 'M1 21h12v2H1v-2zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31l2.83-2.83z',
     note: 'M4 4h16v12l-4 4H4V4zm11 14.5V15h3.5L15 18.5zM7 8v2h10V8H7zm0 4v2h7v-2H7z',
+    palette: 'M12 3a9 9 0 0 0 0 18c.8 0 1.5-.7 1.5-1.5 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
   };
   const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n] || P.info}"/></svg>`;
 
@@ -1688,6 +1955,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     if ($('h_stats')) $('h_stats').innerHTML = heroStats(T);
     if ($('icra_amt')) $('icra_amt').textContent = T.k ? `−${tl(T.cut)} ₺` : '';
     if ($('h_mix')) $('h_mix').innerHTML = mixBar(T.r, T.cut);
+    if ($('h_live')) $('h_live').innerHTML = liveFor(T);
     if ($('fabwrap') && $('fab')) $('fabwrap').innerHTML = fabHtml();
   }
   function ekRows() {
@@ -1706,10 +1974,22 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         : !isRecent() ? `<div class="per-warn">${ic('info')}<span>Seçili ay, içinde bulunduğun ay ya da geçen ay değil. Doğru ayı seçtiğinden emin ol.</span></div>` : '')
       + `</section>`;
   }
-  function calcView() {
+  function calcKartlar() {
     const T = totals(calc, st);
     const rule = ruleFor(st, calc.days);
     const first = (st.profile.name || '').trim().split(/\s+/)[0];
+    return calcTop(first)
+      + periodCard()
+      + `<section class="hero"><div class="hero-top"><span class="pill static">${ic('event')}<span>${esc(calc.label)}</span></span><span class="badge">${calc.days} gün</span></div><div class="hero-cap">${T.k ? 'Eline geçecek · icra sonrası' : 'Tahmini net maaş'}</div><div class="hero-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div id="h_mix">${mixBar(T.r, T.cut)}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
+      + secH('Bu ay', `<em>${num(rule.limit)} sa sınır · ek +${num(rule.bonus)}</em>`)
+      + `<div class="cnt3">${cntTile('shifts')}${cntTile('izin')}${cntTile('bayram')}</div>`
+      + daysBar()
+      + extrasHtml(T)
+      + secH('Rapor')
+      + reportBtns()
+      + `<p class="foot">Kaydettiğin aylar Geçmiş’e ve yıllık rapora eklenir. Aynı ayı yeniden kaydedersen güncellenir.</p>`;
+  }
+  function extrasHtml(T) {
     const ekN = calc.ekList.length, kesN = calc.kesList.length;
     const kesBody = calc.kesList.map((x, i) => `<div class="row tap" onclick="A.editKes(${i})">${tile('minus', 'red')}<div class="row-t"><b>${esc(x.n || 'Sebepsiz')}</b><span>Fazla mesaiden düşülür</span></div><b class="cut">−${num(x.h)} sa</b></div>`).join('')
       + `<button class="row add tap" onclick="A.addKes()"><span class="tile dash red">${ic('add')}</span><div class="row-t"><b class="red">Saat kesintisi ekle</b><span>Geç kalma, erken çıkma gibi saat kesintileri</span></div></button>`
@@ -1717,20 +1997,161 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         : row({ icon: 'gavel', color: 'gray', title: 'İcra kesintisi yok', sub: 'Maaşına icra kesintisi uygulanıyorsa ekle', act: 'A.editIcra()', trail: `<span class="val">Ekle</span>` }));
     const kesSub = [kesN ? `${kesN} saat kesintisi` : '', T.k ? `icra ${icraLabel(T.k)}` : ''].filter(Boolean).join(' · ') || 'Kesinti yok';
     const actDiff = calc.actual ? r2(calc.actual - T.final) : null;
-    return topBar('Maaş Hesapla', { over: first ? `Merhaba, ${first}` : 'Merhaba', actions: iconBtn('book', "A.push('guide')", 'Nasıl kullanılır?', 'soft') + iconBtn('reset', 'A.resetCalc()', 'Sıfırla', 'soft') })
-      + periodCard()
-      + `<section class="hero"><div class="hero-top"><span class="pill static">${ic('event')}<span>${esc(calc.label)}</span></span><span class="badge">${calc.days} gün</span></div><div class="hero-cap">${T.k ? 'Eline geçecek · icra sonrası' : 'Tahmini net maaş'}</div><div class="hero-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div id="h_mix">${mixBar(T.r, T.cut)}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
-      + secH('Bu ay')
-      + `<div class="grid2">${stepTile('shifts')}${stepTile('izin')}${stepTile('bayram')}${daysTile(rule)}</div>`
-      + `<div class="folds">`
+    return `<div class="folds">`
       + fold('ek', { icon: 'bolt', color: 'purple', title: 'Ek mesailer', sub: ekN ? `${ekN} kayıt · ${tl(r2(calc.ekfm * st.fmRate))} TL` : 'Çizelge dışı mesailer', right: `<em class="fold-v">${ekN ? num(calc.ekfm) + ' sa' : 'Yok'}</em>` }, ekRows().join(''), ekN > 0)
       + fold('kes', { icon: 'gavel', color: kesN || T.k ? 'red' : 'gray', title: 'Kesintiler', sub: kesSub, right: `<em class="fold-v${kesN || T.k ? ' neg' : ''}">${kesN ? '−' + num(calc.kesSaat) + ' sa' : T.k ? '−' + tl0(T.cut) + ' ₺' : 'Yok'}</em>` }, kesBody, kesN > 0 || !!T.k)
       + fold('act', { icon: 'bank', color: 'teal', title: 'Bordro karşılaştırma', sub: calc.actual ? `Yatan: ${tl(calc.actual)} TL` : 'Maaş yatınca tutarı yaz', right: actDiff != null ? `<em class="fold-v ${Math.abs(actDiff) < 5 || actDiff > 0 ? 'pos' : 'neg'}">${actDiff > 0 ? '+' : ''}${tl0(actDiff)} ₺</em>` : '' },
         `<div class="pad"><label class="field"><span class="f-l">Hesabına yatan tutar</span><span class="inp"><input id="f_act" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Maaş yatınca yaz" value="${calc.actual ? tl(calc.actual) : ''}" onfocus="A.focusIn(this)" onchange="A.setActual(this.value)" ${KEYS_DOWN}><em>TL</em></span></label><p class="hint">Yatan tutarı yazarsan hesapla arasındaki fark ve kaç saat fazla mesaiye denk geldiği gösterilir.</p></div>`, !!calc.actual)
-      + `</div>`
-      + secH('Rapor')
-      + `<div class="qa">${[['list', 'Döküm', "A.push('detail',{draft:1})", 'blue'], ['pdf', 'PDF', 'A.pdfDraft()', 'red'], ['share', 'Paylaş', 'A.shareDraft()', 'green']].map(([i, t, a, c]) => `<button class="qa-b tap" onclick="${a}">${tile(i, c)}<span>${t}</span></button>`).join('')}</div>`
-      + `<p class="foot">Kaydettiğin aylar Geçmiş’e ve yıllık rapora eklenir. Aynı ayı yeniden kaydedersen güncellenir.</p>`;
+      + `</div>`;
+  }
+
+
+  // ----- Görünümlerin ortak parçaları -----
+  const calcTop = (first) => topBar('Maaş Hesapla', { over: first ? `Merhaba, ${first}` : 'Merhaba', actions: iconBtn('palette', "A.push('look')", 'Görünüm ve tema', 'soft') + iconBtn('book', "A.push('guide')", 'Nasıl kullanılır?', 'soft') + iconBtn('reset', 'A.resetCalc()', 'Sıfırla', 'soft') });
+  const numIn = (k, cls = '') => `<input id="f_${k}" class="${cls}" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${num(calc[k] || 0)}" onfocus="A.focusIn(this)" oninput="A.live(this)" onchange="A.setF('${k}',this.value)" ${KEYS_DOWN}>`;
+  const minusB = (k, cls = 'st-b') => `<button class="${cls} tap" aria-label="Azalt" onclick="A.step('${k}',-1)">${ic('remove')}</button>`;
+  const plusB = (k, cls = 'st-b') => `<button class="${cls} tap" aria-label="Artır" onclick="A.step('${k}',1)">${ic('add')}</button>`;
+  const SHORT = { shifts: 'Vardiya', izin: 'Yıllık izin', bayram: 'Bayram' };
+  // Kompakt sayaç kartı (Kartlar görünümü)
+  const cntTile = (k) => { const f = FIELDS[k]; return `<div class="cnt c-${f.color}"><div class="cnt-h">${ic(f.icon)}<span>${SHORT[k]}</span></div><label class="cnt-v">${numIn(k)}<em>${f.unit}</em></label><div class="cnt-b">${minusB(k)}${plusB(k)}</div></div>`; };
+  const daysBar = () => `<div class="dbar"><span>${ic('date')}Ay kaç gün çekiyor?</span><div class="dbar-s">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div></div>`;
+  const reportBtns = () => `<div class="qa">${[['list', 'Döküm', "A.push('detail',{draft:1})", 'blue'], ['pdf', 'PDF', 'A.pdfDraft()', 'red'], ['share', 'Paylaş', 'A.shareDraft()', 'green']].map(([i, t, a, c]) => `<button class="qa-b tap" onclick="${a}">${tile(i, c)}<span>${t}</span></button>`).join('')}</div>`;
+  const footNote = `<p class="foot">Kaydettiğin aylar Geçmiş’e ve yıllık rapora eklenir. Aynı ayı yeniden kaydedersen güncellenir.</p>`;
+  const firstName = () => (st.profile.name || '').trim().split(/\s+/)[0];
+  const capOf = (T) => (T.k ? 'Eline geçecek · icra sonrası' : 'Tahmini net maaş');
+
+  // Görünüme özel, hesapla birlikte anında güncellenen alan (Kadran: halka; Fiş: toplam satırları)
+  function liveFor(T) {
+    const L = document.documentElement.dataset.layout;
+    if (L === 'kadran') return ringHtml(T);
+    if (L === 'fis') return receiptTotals(T);
+    return '';
+  }
+
+  // ===== 2) LİSTE =====
+  function calcListe() {
+    const T = totals(calc, st);
+    const rule = ruleFor(st, calc.days);
+    return calcTop(firstName())
+      + periodCard()
+      + `<section class="lhero"><span class="lh-cap">${capOf(T)}</span><div class="lh-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div id="h_mix">${mixBar(T.r, T.cut)}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
+      + secH('Ayın gün sayısı')
+      + card(`<div class="days"><div class="seg4">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div><p>${num(rule.limit)} saatin üzeri fazla mesai · şirket eki +${num(rule.bonus)} sa</p></div>`)
+      + secH('Çalışma bilgileri')
+      + card(stepRow('shifts'), stepRow('izin'), stepRow('bayram'))
+      + extrasHtml(T)
+      + secH('Rapor') + reportBtns() + footNote;
+  }
+
+  // ===== 3) KADRAN =====
+  function ringHtml(T) {
+    const r = T.r;
+    const parts = [['base', Math.max(0, r2(r.total - r.fmPay - r.ekfmPay - r.bayramPay))], ['fm', r2(r.fmPay + r.ekfmPay)], ['bay', r.bayramPay], ['cut', T.cut || 0]].filter((x) => x[1] > 0);
+    const sum = parts.reduce((a, x) => a + x[1], 0) || 1;
+    const R = 84, C = 2 * Math.PI * R, gap = parts.length > 1 ? 4 : 0;
+    let off = 0;
+    const segs = parts.map(([c, v]) => { const len = Math.max(0, (v / sum) * C - gap); const el = `<circle class="rg-${c}" cx="100" cy="100" r="${R}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += (v / sum) * C; return el; }).join('');
+    const rule = r.rule || ruleFor(st, calc.days);
+    const pct = Math.min(100, Math.max(0, (r.counted / (rule.limit || 1)) * 100));
+    return `<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rg-bg" cx="100" cy="100" r="${R}"/>${segs}</svg><div class="ring-c"><span>${T.k ? 'Ele geçen' : 'Net maaş'}</span><b>${tl0(T.final)}<small>,${tl(T.final).split(',')[1] || '00'} ₺</small></b><em>${esc(calc.label)}</em></div></div>`
+      + `<div class="rg-leg"><span><i class="base"></i>Sabit</span><span><i class="fm"></i>Mesai</span><span><i class="bay"></i>Bayram</span>${T.cut ? '<span><i class="cut"></i>İcra</span>' : ''}</div>`
+      + `<div class="fmbar"><div class="fmbar-t"><span>Sayılan saat</span><b>${num(r.counted)} / ${num(rule.limit)} sa</b></div><div class="fmbar-p"><i style="width:${pct.toFixed(1)}%"></i></div><div class="fmbar-t"><span>Fazla mesai (ekler dahil)</span><b class="acc">${num(r.totalFmHours)} sa</b></div></div>`;
+  }
+  const dial = (k) => { const f = FIELDS[k]; return `<div class="dial c-${f.color}"><label class="dl-v">${numIn(k)}<em>${f.unit}</em></label><span class="dl-l">${SHORT[k]}</span><div class="dl-bs">${minusB(k, 'dl-b')}${plusB(k, 'dl-b')}</div></div>`; };
+  function calcKadran() {
+    const T = totals(calc, st);
+    return calcTop(firstName())
+      + periodCard()
+      + `<section class="khero" id="h_live">${ringHtml(T)}</section>`
+      + `<div class="dials">${dial('shifts')}${dial('izin')}${dial('bayram')}</div>`
+      + daysBar()
+      + extrasHtml(T)
+      + secH('Rapor') + reportBtns() + footNote;
+  }
+
+  // ===== 4) SADE =====
+  const plainRow = (k) => { const f = FIELDS[k]; return `<div class="prow"><div class="prow-t"><b>${esc(f.l)}</b><span>${f.unit}</span></div><div class="prow-c">${minusB(k, 'pl-b')}${numIn(k)}${plusB(k, 'pl-b')}</div></div>`; };
+  function calcSade() {
+    const T = totals(calc, st);
+    const rule = ruleFor(st, calc.days);
+    const n = today();
+    return calcTop(firstName())
+      + `<section class="shero"><div class="sh-m"><button class="tap" onclick="A.shiftMonth(-1)" aria-label="Önceki ay">${ic('chevL')}</button><button class="sh-lab tap" onclick="A.pickMonth()">${esc(calc.label)}</button><button class="tap" onclick="A.shiftMonth(1)" aria-label="Sonraki ay">${ic('chevR')}</button></div>`
+      + (calc.days !== daysInMonth(calc.year, calc.month) ? `<div class="per-warn">${ic('info')}<span>${esc(calc.label)} ${daysInMonth(calc.year, calc.month)} gün çeker ama ${calc.days} gün seçili.</span><button class="tap" onclick="A.setDays(${daysInMonth(calc.year, calc.month)})">Düzelt</button></div>` : '')
+      + `<span class="sh-cap">${capOf(T)}</span><div class="sh-amt">${amtHtml(tl(T.final), 'h_tot')}</div><div id="h_mix">${mixBar(T.r, T.cut)}</div><div class="hero-stats" id="h_stats">${heroStats(T)}</div></section>`
+      + `<div class="plist">${plainRow('shifts')}${plainRow('izin')}${plainRow('bayram')}<div class="prow"><div class="prow-t"><b>Ayın gün sayısı</b><span>${num(rule.limit)} sa sınır · ek +${num(rule.bonus)}</span></div><div class="prow-d">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div></div></div>`
+      + extrasHtml(T)
+      + `<div class="plinks"><button class="tap" onclick="A.push('detail',{draft:1})">Döküm</button><button class="tap" onclick="A.pdfDraft()">PDF</button><button class="tap" onclick="A.shareDraft()">Paylaş</button></div>`
+      + (n.y === calc.year ? '' : '') + footNote;
+  }
+
+  // ===== 5) FİŞ =====
+  const rLine = (l, v, cls = '') => `<div class="rl ${cls}"><span>${esc(l)}</span><i></i><b>${esc(v)}</b></div>`;
+  function receiptTotals(T) {
+    const r = T.r;
+    let h = rLine('Sabit net maaş', tl(r2(r.total - r.fmPay - r.ekfmPay - r.bayramPay)))
+      + rLine(`Fazla mesai ${num(r.fm)} sa`, tl(r.fmPay));
+    if (r.ekfmPay) h += rLine(`Ek mesai ${num(calc.ekfm)} sa`, tl(r.ekfmPay));
+    if (r.bayramPay) h += rLine(`Bayram ${num(calc.bayram)} sa`, tl(r.bayramPay));
+    if (T.k) h += rLine(`İcra (${icraLabel(T.k)})`, '−' + tl(T.cut), 'neg');
+    h += `<div class="rc-cut"></div>` + `<div class="rl tot"><span>${T.k ? 'ELE GEÇEN' : 'TAHMİNİ NET'}</span><i></i><b>${tl(T.final)} ₺</b></div>`;
+    if (calc.actual) { const df = r2(calc.actual - T.final); h += rLine('Hesaba yatan', tl(calc.actual)) + rLine('Fark', `${df > 0 ? '+' : ''}${tl(df)}`, Math.abs(df) < 5 || df > 0 ? 'pos' : 'neg'); }
+    return h;
+  }
+  const rIn = (k) => { const f = FIELDS[k]; return `<div class="ri"><span>${esc(f.l)}</span><div class="ri-c">${minusB(k, 'ri-b')}${numIn(k)}<em>${f.unit}</em>${plusB(k, 'ri-b')}</div></div>`; };
+  function calcFis() {
+    const T = totals(calc, st);
+    const rule = ruleFor(st, calc.days);
+    const now = new Date();
+    return calcTop(firstName())
+      + periodCard()
+      + `<section class="rcpt"><div class="rc-h"><b>MAAŞ HESAP FİŞİ</b><span>${esc(calc.label)} · ${calc.days} gün</span><span>${dateTR()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}${st.profile.name ? ' · ' + esc(st.profile.name) : ''}</span></div>`
+      + `<div class="rc-cut"></div>`
+      + `<div class="rc-sec">GİRİŞLER</div>${rIn('shifts')}${rIn('izin')}${rIn('bayram')}`
+      + `<div class="ri"><span>Ayın gün sayısı</span><div class="ri-d">${[28, 29, 30, 31].map((v) => `<button class="tap${calc.days === v ? ' on' : ''}" onclick="A.setDays(${v})">${v}</button>`).join('')}</div></div>`
+      + rLine('Fazla mesai sınırı', `${num(rule.limit)} sa · ek +${num(rule.bonus)}`, 'dim')
+      + `<div class="rc-cut"></div>`
+      + `<div class="rc-sec">EKLER VE KESİNTİLER</div>`
+      + calc.ekList.map((x, i) => `<button class="rl tap" onclick="A.editEk(${i})"><span>+ ${esc(x.n || 'Ek mesai')}</span><i></i><b>${num(x.h)} sa</b></button>`).join('')
+      + calc.kesList.map((x, i) => `<button class="rl neg tap" onclick="A.editKes(${i})"><span>− ${esc(x.n || 'Kesinti')}</span><i></i><b>${num(x.h)} sa</b></button>`).join('')
+      + `<div class="rc-acts"><button class="tap" onclick="A.addEk()">+ Ek mesai</button><button class="tap" onclick="A.addKes()">− Saat kesintisi</button><button class="tap" onclick="A.editIcra()">${T.k ? 'İcra: ' + esc(icraLabel(T.k)) : '+ İcra'}</button></div>`
+      + `<div class="ri"><span>Hesaba yatan</span><div class="ri-c wide"><input id="f_act" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—" value="${calc.actual ? tl(calc.actual) : ''}" onfocus="A.focusIn(this)" onchange="A.setActual(this.value)" ${KEYS_DOWN}><em>TL</em></div></div>`
+      + `<div class="rc-cut"></div>`
+      + `<div class="rc-sec">ÖDEME</div><div id="h_live">${receiptTotals(T)}</div>`
+      + `<div class="rc-f">Tahmini hesaplamadır · kesin tutar bordroda yazar</div></section>`
+      + `<div class="rc-btns"><button class="tap" onclick="A.push('detail',{draft:1})">${ic('list')}Döküm</button><button class="tap" onclick="A.pdfDraft()">${ic('pdf')}PDF</button><button class="tap" onclick="A.shareDraft()">${ic('share')}Paylaş</button></div>`
+      + footNote;
+  }
+
+  function calcView() {
+    const L = document.documentElement.dataset.layout || 'kartlar';
+    if (L === 'liste') return calcListe();
+    if (L === 'kadran') return calcKadran();
+    if (L === 'sade') return calcSade();
+    if (L === 'fis') return calcFis();
+    return calcKartlar();
+  }
+
+  // ===== GÖRÜNÜM VE TEMA SEÇİCİ =====
+  const LP = {
+    kartlar: '<i class="p-hero"></i><i class="p-row3"><u></u><u></u><u></u></i><i class="p-bar"></i><i class="p-card"></i><i class="p-card"></i>',
+    liste: '<i class="p-big"></i><i class="p-list"><u></u><u></u><u></u><u></u></i><i class="p-list"><u></u><u></u></i>',
+    kadran: '<i class="p-ring"></i><i class="p-row3 dot"><u></u><u></u><u></u></i><i class="p-card"></i>',
+    sade: '<i class="p-txt w1"></i><i class="p-txt w2 big"></i><i class="p-line"></i><i class="p-line"></i><i class="p-line"></i><i class="p-line"></i>',
+    fis: '<i class="p-rc"><u></u><u></u><u></u><s></s><u></u><u></u><s></s><u class="b"></u></i>',
+  };
+  function lookView() {
+    const L = document.documentElement.dataset.layout || 'kartlar';
+    const Pl = document.documentElement.dataset.palette || 'okyanus';
+    const mode = st.theme || 'system';
+    return topBar('Görünüm ve tema', { back: 1, over: 'Kendine göre ayarla' })
+      + secH('Ekran düzeni', `<em>${LAYOUTS.length} görünüm</em>`)
+      + `<div class="lgrid">${LAYOUTS.map((x) => `<button class="lcard tap${x.v === L ? ' on' : ''}" onclick="A.setLayout('${x.v}')"><span class="lprev lp-${x.v}">${LP[x.v]}</span><b>${esc(x.t)}</b><span>${esc(x.d)}</span>${x.v === L ? `<span class="lok">${ic('check')}</span>` : ''}</button>`).join('')}</div>`
+      + secH('Renk teması', `<em>${PALETTES.length} tema</em>`)
+      + `<div class="pgrid">${PALETTES.map((x) => `<button class="pcard tap${x.v === Pl ? ' on' : ''}" onclick="A.setPalette('${x.v}')"><span class="sw" style="background:linear-gradient(150deg,${x.c[0]},${x.c[1]})">${x.v === Pl ? ic('check') : ''}</span><span>${esc(x.t)}</span></button>`).join('')}</div>`
+      + secH('Açık / koyu')
+      + `<div class="seg2 seg3">${THEMES.map((x) => `<button class="tap${x.v === mode ? ' on' : ''}" onclick="A.setMode('${x.v}')">${esc(x.t)}</button>`).join('')}</div>`
+      + `<p class="foot">Görünüm ve renk yalnızca ekranın şeklini değiştirir. Hesaplama, ücretler ve kurallar aynı kalır.</p>`;
   }
 
   // ================= AYRINTI =================
@@ -1846,8 +2267,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
         + `<p class="fnote">Maaşına haciz (icra) uygulanıyorsa aç. Genellikle maaşın dörtte biri (1/4) kesilir.</p>`, false)
       + fold('s_rules', { icon: 'tune', color: 'blue', title: 'Hesap kuralları', sub: `Vardiya ${num(st.shiftHours)} sa · izin günü ${num(st.leaveHours)} sa` },
         specRow('shiftHours') + specRow('leaveHours') + row({ icon: 'tune', color: 'gray', title: 'Ay kuralları', sub: 'Fazla mesai sınırı ve şirket eki', act: "A.push('rules')" }), false)
-      + fold('s_look', { icon: 'theme', color: 'purple', title: 'Görünüm', sub: `Tema: ${themeName}` },
-        row({ icon: 'theme', color: 'purple', title: 'Tema', sub: themeName, act: 'A.pickTheme()' }), false)
+      + `<button class="lookbtn tap" onclick="A.push('look')">${tile('palette', 'purple')}<span class="fold-t"><b>Görünüm ve tema</b><span>${esc((LAYOUTS.find((x) => x.v === document.documentElement.dataset.layout) || LAYOUTS[0]).t)} · ${esc((PALETTES.find((x) => x.v === document.documentElement.dataset.palette) || PALETTES[0]).t)} · ${esc(themeName)}</span></span>${chev}</button>`
       + fold('s_app', { icon: 'help', color: 'gold', title: 'Yardım ve hakkında', sub: 'Rehber, formüller, sürüm' },
         row({ icon: 'book', color: 'gold', title: 'Nasıl kullanılır?', sub: 'Adım adım kullanım rehberi', act: "A.push('guide')" })
         + row({ icon: 'help', color: 'blue', title: 'Nasıl hesaplanır?', sub: 'Formüller ve örnek hesaplar', act: "A.push('info')" })
@@ -2068,6 +2488,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     else if (top.v === 'about') html = aboutView();
     else if (top.v === 'guide') html = guideView();
     else if (top.v === 'rates') html = ratesView();
+    else if (top.v === 'look') html = lookView();
     else html = infoView();
     $('main').innerHTML = `<div class="page ${anim && anim !== 'keep' ? anim : ''}">${html}</div>`;
     $('fabwrap').innerHTML = !top && ui.tab === 'calc' ? fabHtml() : '';
@@ -2318,6 +2739,9 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     year(y) { ui.year = y; haptic(); rerenderKeep(); },
     pdfYear(year) { const y = buildYear(listHistory(), year); sharePdf(PDF.yearlyPdf(year, y.items, y.sums, meta()), `Yillik_Maas_Ozeti_${year}`); },
     acc(i) { const el = $('acc_' + i); if (el) { el.classList.toggle('open'); haptic(); } },
+    setLayout(v) { if (!LAYOUTS.some((x) => x.v === v)) return; st.layout = v; saveSettings(); applyTheme(); haptic(); rerenderKeep(); snack(`Görünüm: ${LAYOUTS.find((x) => x.v === v).t}`, null, null, 'check'); },
+    setPalette(v) { if (!PALETTES.some((x) => x.v === v)) return; st.palette = v; saveSettings(); applyTheme(); haptic(); rerenderKeep(); },
+    setMode(v) { if (!THEMES.some((x) => x.v === v)) return; st.theme = v; saveSettings(); applyTheme(); haptic(); rerenderKeep(); },
     fold(id) {
       const el = $('fd_' + id); if (!el) return;
       FOLD[id] = el.classList.toggle('open');
@@ -2511,7 +2935,7 @@ return { DEFAULTS, AYLAR, r2, tl, num, parseNum, parseMonth, daysInMonth, ruleFo
     async resetSettings() {
       if (!(await confirmS('Varsayılanlara dönülsün mü?', 'Ücretler, kurallar ve ayarlar sıfırlanır. Profilin ve kayıtlı hesapların silinmez.', 'Sıfırla', true, 'reset'))) return;
       const before = ratesNow();
-      db.settings = { profile: st.profile, theme: st.theme, onboarded: st.onboarded, icra: st.icra, rateLog: st.rateLog }; st = getSettings();
+      db.settings = { profile: st.profile, theme: st.theme, palette: st.palette, layout: st.layout, onboarded: st.onboarded, icra: st.icra, rateLog: st.rateLog }; st = getSettings();
       logRates(before, 'Varsayılanlara dönüldü'); saveSettings(); applyTheme(); render('fade');
       snack('Varsayılan ayarlara dönüldü');
     },
