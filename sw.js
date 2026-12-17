@@ -1,5 +1,5 @@
 // Güvenlik Maaş Hesaplama — çevrimdışı önbellek (otomatik üretildi)
-const CACHE = 'maas-4fb3986f7252';
+const CACHE = 'maas-0d37770d5b29';
 const FILES = [
   "./",
   "fonts/Inter-Bold.woff",
