@@ -1,6 +1,6 @@
 {
-  "name": "Güvenlik Maaş Hesaplama",
-  "short_name": "Maaş Hesapla",
+  "name": "MG Security PRO — Güvenlik Personeli Maaş ve Vardiya Yönetimi",
+  "short_name": "MG Security PRO",
   "description": "Vardiyalı çalışanlar için fazla mesai, bayram, ek mesai ve kesintileri hesaba katan tahmini net maaş hesaplayıcı.",
   "lang": "tr",
   "start_url": "./",

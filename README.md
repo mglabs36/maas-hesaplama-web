@@ -1,4 +1,4 @@
-# Güvenlik Maaş Hesaplama — iPhone / web sürümü
+# MG Security PRO — Güvenlik Personeli Maaş ve Vardiya Yönetimi (iPhone / web sürümü)
 
 Vardiyalı çalışanlar için fazla mesai, bayram mesaisi, ek mesai, saat kesintisi ve icra kesintisini hesaba katan tahmini net maaş hesaplayıcı.
 
